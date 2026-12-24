@@ -209,3 +209,12 @@ CorridorZero processes emergency transfer metadata under India's Digital Persona
 - **Regex PII scrubber:** Free-text pre-alert notes pass through a deterministic server-side regex scrubber that strips phone numbers, emails, Aadhaar-like 12-digit sequences, and honorific name patterns before writing to PostgreSQL, emitting SSE events, or calling Gemini.
 - **15-minute post-handover expiry:** Once an ER marks a transfer complete (`handover_at`), `purge_after` is set to `handover_at + 15 minutes`. Scheduled cleanup removes transient clinical payloads while keeping anonymized operational metrics and immutable lock audit codes.
 - **Transparent data provenance:** Every hospital and hazard record carries a `data_provenance` tag (`VERIFIED_PUBLIC`, `PARTNER_LIVE`, or `SIMULATION`). Simulated entries never masquerade as live production telemetry.
+
+## 10. Verified City Packs and Shared Contract Modules
+
+Declarative static city packs live under `data/city-packs/` (starting with `data/city-packs/mumbai.json` covering 24 Mumbai & Thane hospitals, 8 chronic monsoon waterlogging polygons, 6 EMS corridors, and 4 verified emergency numbers). Dynamic operational capacity (live ICU beds, ventilators, diversion status) is never fabricated in static packs and stays marked `unknown_requires_live_feed`.
+
+Strict, mirrored contract schemas enforce RFC 7946 GeoJSON right-hand rings, WGS84 bounding boxes, unique entity IDs, DPDPA 2023 Sec 7(f) PII rejection, TTDC sum invariants, bed lock FSM transitions, SSE event envelopes, and ESP32-S3 telemetry packets:
+
+- TypeScript (Zod v4 + JSON Schema draft-2020-12 exporter): `packages/contracts/src/`
+- Python (Pydantic v2): `apps/api/app/schemas/`
