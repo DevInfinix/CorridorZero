@@ -59,7 +59,7 @@ The table below records owner-approved model assignments for the current Milesto
 | Worktree | Issue | Branch | Approved Model | Notes |
 | --- | --- | --- | --- | --- |
 | Worktree 1 (`wt1-docs-specs`) | `#1` | `docs/1-architecture-and-agent-specs` | `omniroute/agy/gemini-helium-high` | Docs, agent specs, cross-links, humanized README |
-| Worktree 2 | `#2` | `infra/2-monorepo-tooling-and-hooks` | `omniroute/openrouter/openai/gpt-6-luna-medium` | Owner override from `high` to `medium` |
+| Worktree 2 | `#2` | `infra/2-monorepo-tooling-and-hooks` | `omniroute/chatgpt/gpt-6-luna-medium` | Owner override from `high` to `medium`; switched from OpenRouter after credit limit |
 | Worktree 3 | `#3` | `infra/3-*` (pending creation) | `omniroute/agy/gemini-helium-medium` | GitHub Actions CI, Dependabot, issue/PR templates |
 | Worktree 4 | `#4` | `contracts/4-*` (pending creation) | `omniroute/agy/gemini-helium-high` | Live web/browser verification for accurate Mumbai City Pack data; zero dummy data |
 
