@@ -625,6 +625,38 @@ export function createOperationalStore(
       return { ok: true, data: newLock };
     },
 
+    simulateIcuContention: () => {
+      const state = get();
+      if (state.mode !== "simulation") {
+        return {
+          ok: false,
+          error: "ICU contention is available in Simulation mode only.",
+        };
+      }
+      const source = state.bedLocks.find(
+        (lock) =>
+          lock.hospital_id === state.selectedHospitalId &&
+          (lock.state === "SOFT_LOCKED" || lock.state === "CONFIRMED"),
+      );
+      const target = state.hospitals.find(
+        (hospital) =>
+          hospital.readiness.eligible &&
+          hospital.readiness.rank > 1 &&
+          (hospital.readiness.available_icu_beds ?? 0) > 0,
+      );
+      if (!source || !target) {
+        return {
+          ok: false,
+          error: "No active lock or ready Rank #2 simulated ICU capacity.",
+        };
+      }
+      return get().redirectBed(
+        source.bed_id,
+        target.staticData.id,
+        "Simulation: assigned ICU full; redirected to Rank #2",
+      );
+    },
+
     tickLocks: (nowMsOverride) => {
       const state = get();
       const now = nowMsOverride ?? adapter.nowMs();

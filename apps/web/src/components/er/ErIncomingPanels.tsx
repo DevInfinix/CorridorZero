@@ -27,6 +27,7 @@ interface ErIncomingPanelsProps {
   onHoldBed: () => void;
   onReleaseBed: () => void;
   onOpenRedirect: () => void;
+  onSimulateContention: () => void;
   onOpenFamilyPreview: () => void;
 }
 
@@ -46,6 +47,7 @@ export function ErIncomingPanels({
   onHoldBed,
   onReleaseBed,
   onOpenRedirect,
+  onSimulateContention,
   onOpenFamilyPreview,
 }: ErIncomingPanelsProps) {
   const vitals = deriveVitalsForAlert(alert, pulseOffset);
@@ -286,6 +288,13 @@ export function ErIncomingPanels({
         </div>
 
         <div className="flex flex-col gap-2">
+          <button
+            type="button"
+            onClick={onSimulateContention}
+            className="flex min-h-11 items-center justify-center rounded-full border border-signal-vermilion/35 bg-signal-vermilion/10 px-3 text-[12px] font-medium text-on-surface hover:bg-signal-vermilion/20"
+          >
+            Simulation · Simulate ICU Full
+          </button>
           <div className="grid grid-cols-2 gap-2">
             {canHold ? (
               <button

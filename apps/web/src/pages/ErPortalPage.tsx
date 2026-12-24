@@ -85,6 +85,9 @@ export function ErPortalPage() {
   const confirmBed = useOperationalStore((s) => s.confirmBed);
   const releaseBed = useOperationalStore((s) => s.releaseBed);
   const redirectBed = useOperationalStore((s) => s.redirectBed);
+  const simulateIcuContention = useOperationalStore(
+    (s) => s.simulateIcuContention,
+  );
   const sendPreAlert = useOperationalStore((s) => s.sendPreAlert);
   const tickLocks = useOperationalStore((s) => s.tickLocks);
   const createTrackToken = useOperationalStore((s) => s.createTrackToken);
@@ -289,6 +292,22 @@ export function ErPortalPage() {
     () => buildActivityLog(bedLockEvents, preAlerts, sessionLogs),
     [bedLockEvents, preAlerts, sessionLogs],
   );
+
+  function handleSimulateContention() {
+    const result = simulateIcuContention();
+    if (!result.ok || !result.data) {
+      pushToast(result.error ?? "Unable to simulate ICU contention", "crimson");
+      return;
+    }
+    const redirectedHospitalId = result.data.hospital_id;
+    appendSessionLog(
+      "SIMULATION REDIRECT",
+      `Assigned ICU full; redirected to ${hospitals.find((h) => h.staticData.id === redirectedHospitalId)?.staticData.short_name ?? "Rank #2"}`,
+      "vermilion",
+    );
+    setManualHospitalId(null);
+    setActiveTab("log");
+  }
 
   if (!activeHospital) {
     return null;
@@ -839,6 +858,7 @@ export function ErPortalPage() {
             onHoldBed={handleHoldBed}
             onReleaseBed={handleReleaseBed}
             onOpenRedirect={() => setRedirectOpen(true)}
+            onSimulateContention={handleSimulateContention}
             onOpenFamilyPreview={handleOpenFamilyPreview}
           />
         ) : (

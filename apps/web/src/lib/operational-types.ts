@@ -239,6 +239,7 @@ export interface OperationalActions {
     targetHospitalId: string,
     reason?: string,
   ) => ActionResult<BedLock>;
+  simulateIcuContention: () => ActionResult<BedLock>;
   tickLocks: (nowMs?: number) => number;
   sendPreAlert: (input: SendPreAlertInput) => ActionResult<PreAlertRecord>;
   acknowledgePreAlert: (alertId: string) => ActionResult<PreAlertRecord>;
