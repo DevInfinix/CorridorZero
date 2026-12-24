@@ -1,0 +1,66 @@
+# Private local assets (never commit)
+/assets/
+*.pdf
+*.pptx
+*.key
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Local architecture / audit reports
+.reports/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Local agent / skill / CLI state
+.claude/
+.agents/
+.opencode/
+.cursor/
+.impeccable/
+.orca/
+
+# JS / TS / Bun / Vite
+node_modules/
+dist/
+dist-ssr/
+build/
+.vite/
+.turbo/
+coverage/
+*.tsbuildinfo
+*.local
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Python / uv / pytest / mypy / ruff
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Local databases
+*.sqlite
+*.sqlite3
+*.db
