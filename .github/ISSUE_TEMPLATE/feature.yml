@@ -1,0 +1,82 @@
+name: Feature Request
+description: Propose a new capability, integration, or operational workflow improvement for CorridorZero.
+title: "feat: "
+labels: ["type:feature"]
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the operational problem before proposing implementation details. Do not include patient data, credentials, or secrets.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What clinical transfer or operational issue needs solving?
+      placeholder: Ambulance crews currently lack...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: Outline the expected behavior, API/UI surface, and fallback handling.
+      placeholder: Add a soft-lock countdown banner that...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Primary Area
+      options:
+        - "area:web"
+        - "area:api"
+        - "area:contracts"
+        - "area:infra"
+        - "area:docs"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: milestone
+    attributes:
+      label: Target Milestone
+      options:
+        - "M0: Production Foundation"
+        - "M1: UI-First Portals & Interactive Sandbox"
+        - "M2: Clinical Routing Core & Neon PostGIS API"
+        - "M3: Real-Time Ops, Telemetry & Field Readiness"
+        - "M4: Multi-City Packs, Hardening & Production Launch"
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: List verifiable conditions that define done.
+      placeholder: |
+        - [ ] Unit/integration tests cover success and fallback paths
+        - [ ] Existing override and offline behaviors remain intact
+    validations:
+      required: true
+
+  - type: textarea
+    id: docs_impact
+    attributes:
+      label: Living Docs and Environment Impact
+      description: Note required updates to docs/architecture.md, docs/design.md, docs/ops-and-roadmap.md, or .env.example.
+      placeholder: "None expected / Update docs/architecture.md section..."
+
+  - type: checkboxes
+    id: privacy_checks
+    attributes:
+      label: Privacy and Data Provenance
+      options:
+        - label: No raw patient names, phone numbers, or Aadhaar numbers are persisted (DPDPA 2023 Sec 7(f)).
+          required: false
+        - label: Any simulated or static City Pack data is labeled openly.
+          required: false

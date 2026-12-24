@@ -1,0 +1,81 @@
+name: Bug Report
+description: Report a defect, regression, or reliability issue in CorridorZero.
+title: "fix: "
+labels: ["bug"]
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For suspected security or privacy vulnerabilities, do **not** open a public issue. Report privately via GitHub Security Advisories (see `SECURITY.md`). Never paste real patient data, credentials, or tokens below.
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      options:
+        - "Local development"
+        - "Preview / Staging"
+        - "Production web (corridorzero.thesamstudios.in)"
+        - "Production API (api.corridorzero.thesamstudios.in)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Area
+      options:
+        - "area:web"
+        - "area:api"
+        - "area:contracts"
+        - "area:infra"
+        - "area:docs"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Impact / Severity
+      options:
+        - "P0: Outage, lock race/bypass, or safety blocker"
+        - "P1: Core transfer workflow degraded without workaround"
+        - "P2: Minor defect or visual issue with workaround"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Provide minimal steps to trigger the issue.
+      placeholder: |
+        1. Open...
+        2. Submit...
+        3. Observe...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What should happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Behavior
+      description: What happened instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or Diagnostics
+      description: Paste redacted error output, HTTP status codes, or browser console errors.
+      render: text
