@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "source": "Stitch Basalt & Signal reference exports (12682688452510701458)",
+  "fallback": "/stitch/hospital-kem.jpg",
+  "hospitals": {
+    "kem-parel": "/stitch/hospital-kem.jpg",
+    "ltmg-sion": "/stitch/hospital-sion.jpg",
+    "lilavati-bandra": "/stitch/hospital-lilavati.jpg",
+    "saifee-charni-road": "/stitch/hospital-saifee.jpg",
+    "nanavati-max-vile-parle": "/stitch/hospital-nanavati.jpg",
+    "rajawadi-ghatkopar": "/stitch/hospital-rajawadi.jpg"
+  },
+  "erSlots": {
+    "amb108": "/stitch/er-amb108.jpg",
+    "amb204": "/stitch/er-amb204.jpg",
+    "amb089": "/stitch/er-amb089.jpg"
+  },
+  "files": {
+    "/stitch/er-amb089.jpg": {
+      "bytes": 570940,
+      "width": 1920,
+      "height": 1420,
+      "sha256": "8518d253eae71b02",
+      "format": "jpeg",
+      "progressive": true
+    },
+    "/stitch/er-amb108.jpg": {
+      "bytes": 297882,
+      "width": 1920,
+      "height": 1440,
+      "sha256": "4a9aacc0d041e760",
+      "format": "jpeg",
+      "progressive": true
+    },
+    "/stitch/er-amb204.jpg": {
+      "bytes": 543631,
+      "width": 1920,
+      "height": 1080,
+      "sha256": "c4e8de5128e7f81c",
+      "format": "jpeg",
+      "progressive": true
+    },
+    "/stitch/hospital-kem.jpg": {
+      "bytes": 316600,
+      "width": 1920,
+      "height": 1152,
+      "sha256": "a97d36d06dd1f8b5",
+      "format": "jpeg",
+      "progressive": true
+    },
+    "/stitch/hospital-lilavati.jpg": {
+      "bytes": 382221,
+      "width": 1920,
+      "height": 1440,
+      "sha256": "44d4e6107542a99e",
+      "format": "jpeg",
+      "progressive": true
+    },
+    "/stitch/hospital-nanavati.jpg": {
+      "bytes": 328947,
+      "width": 1920,
+      "height": 686,
+      "sha256": "fda2bf5f3511533b",
+      "format": "jpeg",
+      "progressive": true
+    },
+    "/stitch/hospital-rajawadi.jpg": {
+      "bytes": 783249,
+      "width": 1376,
+      "height": 768,
+      "sha256": "3440d0a2f1a1aa92",
+      "format": "jpeg",
+      "progressive": true
+    },
+    "/stitch/hospital-saifee.jpg": {
+      "bytes": 830454,
+      "width": 1920,
+      "height": 1280,
+      "sha256": "284e62c318823a5d",
+      "format": "jpeg",
+      "progressive": true
+    },
+    "/stitch/hospital-sion.jpg": {
+      "bytes": 38544,
+      "width": 500,
+      "height": 250,
+      "sha256": "e18d7ccdbb154d14",
+      "format": "jpeg",
+      "progressive": true
+    }
+  }
+}
