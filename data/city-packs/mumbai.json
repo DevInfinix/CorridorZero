@@ -1,0 +1,1490 @@
+{
+  "schema_version": "1.0.0",
+  "city_id": "mumbai",
+  "city_name": "Mumbai Metropolitan Region (Mumbai & Thane)",
+  "country": "IN",
+  "timezone": "Asia/Kolkata",
+  "bbox": [72.76, 18.88, 73.06, 19.3],
+  "coordinate_order": "lng_lat",
+  "data_provenance": "VERIFIED_PUBLIC",
+  "operational_status": "unknown_requires_live_feed",
+  "verified_at": "2026-12-24",
+  "disclaimer": "Static public City Pack compiled from OpenStreetMap and official hospital/agency pages. It does NOT contain live ICU bed counts, ventilator availability, current ER diversion status, or real-time flood sensor readings. Operational capacity requires an authenticated partner feed or explicitly labeled simulation state.",
+  "emergency_numbers": [
+    {
+      "number": "112",
+      "label": "National Emergency Response Support System (ERSS)",
+      "scope": "All emergencies (India)",
+      "sources": [
+        {
+          "source_name": "ERSS 112 Official Portal",
+          "source_url": "https://112.gov.in/",
+          "verified_at": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "number": "108",
+      "label": "Maharashtra Emergency Medical Services (MEMS)",
+      "scope": "Ambulance & medical emergencies (Maharashtra)",
+      "sources": [
+        {
+          "source_name": "Wikipedia — 108 Emergency Telephone Number",
+          "source_url": "https://en.wikipedia.org/wiki/108_(emergency_telephone_number)",
+          "verified_at": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "number": "102",
+      "label": "National Ambulance Service",
+      "scope": "Basic life support & maternal/infant ambulance transport (India)",
+      "sources": [
+        {
+          "source_name": "Wikipedia — 108 Emergency Telephone Number",
+          "source_url": "https://en.wikipedia.org/wiki/108_(emergency_telephone_number)",
+          "verified_at": "2026-12-24"
+        },
+        {
+          "source_name": "National Health Mission",
+          "source_url": "https://nhm.gov.in/",
+          "verified_at": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "number": "1916",
+      "label": "BMC Disaster Management Control Room Helpline",
+      "scope": "Mumbai municipal disaster, flooding & monsoon emergencies",
+      "sources": [
+        {
+          "source_name": "BMC Disaster Management",
+          "source_url": "https://dm.mcgm.gov.in/",
+          "verified_at": "2026-12-24"
+        }
+      ]
+    }
+  ],
+  "hospitals": [
+    {
+      "id": "kem-parel",
+      "name": "Seth G.S. Medical College and King Edward Memorial Hospital",
+      "short_name": "KEM Hospital",
+      "ownership": "public",
+      "tier": "tertiary",
+      "ward_or_zone": "F/S Ward (Parel)",
+      "corridor_region": "south",
+      "address": "Acharya Donde Marg, Parel, Mumbai, Maharashtra",
+      "postal_code": "400012",
+      "location": {
+        "type": "Point",
+        "coordinates": [72.84218, 19.001551]
+      },
+      "phone_boardline": "+91-22-24107000",
+      "phone_emergency": null,
+      "phone_note": "Direct casualty extension not published on fetched contact page; main switchboard listed.",
+      "website": "https://www.kem.edu/",
+      "has_emergency_dept": true,
+      "specialties": [
+        "emergency",
+        "burns",
+        "pediatric",
+        "nephrology",
+        "transplant"
+      ],
+      "published_bed_capacity": null,
+      "published_bed_capacity_note": "Static public record omits live operational ICU/ventilator counts; total capacity not captured in automated verification snapshot.",
+      "operational_state": "unknown_requires_live_feed",
+      "data_provenance": "VERIFIED_PUBLIC",
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/way/113561413",
+          "verified_at": "2026-12-24",
+          "osm_ref": "way/113561413"
+        },
+        {
+          "source_name": "KEM Hospital Contact",
+          "source_url": "https://www.kem.edu/public/contact-us",
+          "verified_at": "2026-12-24"
+        },
+        {
+          "source_name": "Wikipedia",
+          "source_url": "https://en.wikipedia.org/wiki/Seth_G.S._Medical_College_and_King_Edward_Memorial_Hospital",
+          "verified_at": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "ltmg-sion",
+      "name": "Lokmanya Tilak Municipal Medical College and General Hospital (Sion Hospital)",
+      "short_name": "Sion Hospital (LTMG)",
+      "ownership": "public",
+      "tier": "tertiary",
+      "ward_or_zone": "F/N Ward (Sion)",
+      "corridor_region": "central",
+      "address": "Dr. Babasaheb Ambedkar Road / Laxmibai Kelkar Marg, Sion, Mumbai, Maharashtra",
+      "postal_code": "400022",
+      "location": {
+        "type": "Point",
+        "coordinates": [72.859214, 19.036358]
+      },
+      "phone_boardline": "+91-22-24076381",
+      "phone_emergency": null,
+      "phone_note": "Direct casualty extension not published on fetched homepage; main boardline listed.",
+      "website": "https://ltmgh.com/",
+      "has_emergency_dept": true,
+      "specialties": ["emergency", "pediatric", "oncology", "transplant"],
+      "published_bed_capacity": null,
+      "published_bed_capacity_note": "Static public record omits live operational ICU/ventilator counts; total capacity not captured in automated verification snapshot.",
+      "operational_state": "unknown_requires_live_feed",
+      "data_provenance": "VERIFIED_PUBLIC",
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/way/49681498",
+          "verified_at": "2026-12-24",
+          "osm_ref": "way/49681498"
+        },
+        {
+          "source_name": "LTMG Hospital",
+          "source_url": "https://ltmgh.com/",
+          "verified_at": "2026-12-24"
+        },
+        {
+          "source_name": "Wikipedia",
+          "source_url": "https://en.wikipedia.org/wiki/Lokmanya_Tilak_Municipal_Medical_College_and_General_Hospital",
+          "verified_at": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "nair-mumbai-central",
+      "name": "Topiwala National Medical College and B. Y. L. Nair Charitable Hospital",
+      "short_name": "BYL Nair Hospital",
+      "ownership": "public",
+      "tier": "tertiary",
+      "ward_or_zone": "E Ward (Mumbai Central)",
+      "corridor_region": "south",
+      "address": "Dr. A. L. Nair Road, Mumbai Central, Mumbai, Maharashtra",
+      "postal_code": "400008",
+      "location": {
+        "type": "Point",
+        "coordinates": [72.821919, 18.974215]
+      },
+      "phone_boardline": "+91-22-23027000",
+      "phone_emergency": null,
+      "phone_note": "Hospital homepage links to an extension PDF; main boardline verified.",
+      "website": "https://tnmcnair.edu.in/",
+      "has_emergency_dept": true,
+      "specialties": ["emergency"],
+      "published_bed_capacity": null,
+      "published_bed_capacity_note": "Static public record omits live operational ICU/ventilator counts; total capacity not captured in automated verification snapshot.",
+      "operational_state": "unknown_requires_live_feed",
+      "data_provenance": "VERIFIED_PUBLIC",
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/node/7225067284",
+          "verified_at": "2026-12-24",
+          "osm_ref": "node/7225067284"
+        },
+        {
+          "source_name": "TNMC & Nair Hospital",
+          "source_url": "https://tnmcnair.edu.in/",
+          "verified_at": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "jj-byculla",
+      "name": "Grant Government Medical College and Sir J. J. Group of Hospitals",
+      "short_name": "Sir JJ Hospital",
+      "ownership": "public",
+      "tier": "tertiary",
+      "ward_or_zone": "E Ward (Byculla / Nagpada)",
+      "corridor_region": "south",
+      "address": "J. J. Marg, Nagpada, Byculla, Mumbai, Maharashtra",
+      "postal_code": "400008",
+      "location": {
+        "type": "Point",
+        "coordinates": [72.834789, 18.963857]
+      },
+      "phone_boardline": "+91-22-23735555",
+      "phone_emergency": null,
+      "phone_note": "Alternate boardline +91-22-23731144 published on gmcjjh.edu.in; direct ER line not listed.",
+      "website": "https://gmcjjh.edu.in/",
+      "has_emergency_dept": true,
+      "specialties": ["cardiac", "pediatric", "orthopedics"],
+      "published_bed_capacity": null,
+      "published_bed_capacity_note": "Static public record omits live operational ICU/ventilator counts; total capacity not captured in automated verification snapshot.",
+      "operational_state": "unknown_requires_live_feed",
+      "data_provenance": "VERIFIED_PUBLIC",
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/way/803325198",
+          "verified_at": "2026-12-24",
+          "osm_ref": "way/803325198"
+        },
+        {
+          "source_name": "Grant Govt Medical College",
+          "source_url": "https://gmcjjh.edu.in/",
+          "verified_at": "2026-12-24"
+        },
+        {
+          "source_name": "Wikipedia",
+          "source_url": "https://en.wikipedia.org/wiki/Grant_Medical_College_and_Sir_J._J._Group_of_Hospitals",
+          "verified_at": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "cooper-vile-parle",
+      "name": "H. B. T. Medical College and Dr. R. N. Cooper Municipal General Hospital",
+      "short_name": "Cooper Hospital",
+      "ownership": "public",
+      "tier": "tertiary",
+      "ward_or_zone": "K/W Ward (Juhu / Vile Parle West)",
+      "corridor_region": "western_suburbs",
+      "address": "Bhaktivedanta Swami Marg, Juhu, Vile Parle West, Mumbai, Maharashtra",
+      "postal_code": "400056",
+      "location": {
+        "type": "Point",
+        "coordinates": [72.835987, 19.10785]
+      },
+      "phone_boardline": "+91-22-26207254",
+      "phone_emergency": "+91-22-26207254",
+      "phone_note": "Official site lists 022-26207254 for 24x7 Casualty & trauma services; coordinate reflects OSM Blood Bank node on main campus.",
+      "website": "https://hbtmc.edu.in/",
+      "has_emergency_dept": true,
+      "specialties": [
+        "emergency",
+        "trauma",
+        "pediatric",
+        "orthopedics",
+        "pulmonology"
+      ],
+      "published_bed_capacity": null,
+      "published_bed_capacity_note": "Static public record omits live operational ICU/ventilator counts; total capacity not captured in automated verification snapshot.",
+      "operational_state": "unknown_requires_live_feed",
+      "data_provenance": "VERIFIED_PUBLIC",
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/node/6881057808",
+          "verified_at": "2026-12-24",
+          "osm_ref": "node/6881057808"
+        },
+        {
+          "source_name": "HBTMC & Cooper Hospital",
+          "source_url": "https://hbtmc.edu.in/",
+          "verified_at": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "rajawadi-ghatkopar",
+      "name": "Rajawadi Municipal General Hospital",
+      "short_name": "Rajawadi Hospital",
+      "ownership": "public",
+      "tier": "secondary",
+      "ward_or_zone": "N Ward (Ghatkopar East)",
+      "corridor_region": "eastern_suburbs",
+      "address": "Road Number 7, Rajawadi Colony, Ghatkopar East, Mumbai, Maharashtra",
+      "postal_code": "400077",
+      "location": {
+        "type": "Point",
+        "coordinates": [72.901365, 19.078773]
+      },
+      "phone_boardline": null,
+      "phone_emergency": null,
+      "phone_note": "BMC portal page only exposed municipal central number 022-22754028; direct hospital phone omitted pending verification.",
+      "website": "https://portal.mcgm.gov.in/irj/portal/anonymous/qlrajawadihosp",
+      "has_emergency_dept": true,
+      "specialties": ["emergency"],
+      "published_bed_capacity": null,
+      "published_bed_capacity_note": "Static public record omits live operational ICU/ventilator counts; total capacity not captured in automated verification snapshot.",
+      "operational_state": "unknown_requires_live_feed",
+      "data_provenance": "VERIFIED_PUBLIC",
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/node/14173965274",
+          "verified_at": "2026-12-24",
+          "osm_ref": "node/14173965274"
+        },
+        {
+          "source_name": "BMC Rajawadi Hospital Page",
+          "source_url": "https://portal.mcgm.gov.in/irj/portal/anonymous/qlrajawadihosp",
+          "verified_at": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "shatabdi-kandivali",
+      "name": "Dr. Babasaheb Ambedkar Municipal General (Shatabdi) Hospital",
+      "short_name": "Shatabdi Kandivali",
+      "ownership": "public",
+      "tier": "secondary",
+      "ward_or_zone": "R/S Ward (Kandivali West)",
+      "corridor_region": "western_suburbs",
+      "address": "S. V. Road, Fateh Baug, Kandivali West, Mumbai, Maharashtra",
+      "postal_code": "400067",
+      "location": {
+        "type": "Point",
+        "coordinates": [72.851597, 19.20866]
+      },
+      "phone_boardline": null,
+      "phone_emergency": null,
+      "phone_note": "BMC portal page only exposed municipal central number 022-22754028; direct hospital phone omitted pending verification.",
+      "website": "https://portal.mcgm.gov.in/irj/portal/anonymous/qlratnambdhosp",
+      "has_emergency_dept": null,
+      "specialties": [],
+      "published_bed_capacity": null,
+      "published_bed_capacity_note": "Static public record omits live operational ICU/ventilator counts; total capacity not captured in automated verification snapshot.",
+      "operational_state": "unknown_requires_live_feed",
+      "data_provenance": "VERIFIED_PUBLIC",
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/way/1170399169",
+          "verified_at": "2026-12-24",
+          "osm_ref": "way/1170399169"
+        },
+        {
+          "source_name": "BMC Kandivali Hospital Page",
+          "source_url": "https://portal.mcgm.gov.in/irj/portal/anonymous/qlratnambdhosp",
+          "verified_at": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "hinduja-mahim",
+      "name": "P. D. Hinduja Hospital & Medical Research Centre",
+      "short_name": "PD Hinduja Mahim",
+      "ownership": "trust",
+      "tier": "quaternary",
+      "ward_or_zone": "G/N Ward (Mahim)",
+      "corridor_region": "central",
+      "address": "Swatantrya Veer Savarkar Marg, Mahim, Mumbai, Maharashtra",
+      "postal_code": "400016",
+      "location": {
+        "type": "Point",
+        "coordinates": [72.83859, 19.033227]
+      },
+      "phone_boardline": "+91-22-67668181",
+      "phone_emergency": "+91-22-24452575",
+      "phone_note": "Official homepage also lists +91-22-45108181 boardline and +91-9820885000 emergency mobile.",
+      "website": "https://www.hindujahospital.com/",
+      "has_emergency_dept": true,
+      "specialties": ["emergency", "cardiac", "orthopedics", "oncology"],
+      "published_bed_capacity": null,
+      "published_bed_capacity_note": "Static public record omits live operational ICU/ventilator counts; total capacity not captured in automated verification snapshot.",
+      "operational_state": "unknown_requires_live_feed",
+      "data_provenance": "VERIFIED_PUBLIC",
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/way/113716578",
+          "verified_at": "2026-12-24",
+          "osm_ref": "way/113716578"
+        },
+        {
+          "source_name": "P. D. Hinduja Hospital",
+          "source_url": "https://www.hindujahospital.com/",
+          "verified_at": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "lilavati-bandra",
+      "name": "Lilavati Hospital and Research Centre",
+      "short_name": "Lilavati Hospital",
+      "ownership": "trust",
+      "tier": "quaternary",
+      "ward_or_zone": "H/W Ward (Bandra West)",
+      "corridor_region": "western_suburbs",
+      "address": "A-791, Bandra Reclamation, K. C. Marg, Bandra West, Mumbai, Maharashtra",
+      "postal_code": "400050",
+      "location": {
+        "type": "Point",
+        "coordinates": [72.829167, 19.050975]
+      },
+      "phone_boardline": "+91-22-69318000",
+      "phone_emergency": "+91-22-69318063",
+      "phone_note": "Official contact page also lists Casualty +91-22-69301626 and Boardline +91-22-69301000; OSM phone tag was malformed and superseded.",
+      "website": "https://www.lilavatihospital.com/",
+      "has_emergency_dept": true,
+      "specialties": [
+        "emergency",
+        "icu",
+        "cardiac",
+        "neuro",
+        "pediatric",
+        "obstetrics",
+        "orthopedics",
+        "oncology",
+        "nephrology",
+        "transplant",
+        "gastroenterology",
+        "pulmonology"
+      ],
+      "published_bed_capacity": null,
+      "published_bed_capacity_note": "Static public record omits live operational ICU/ventilator counts; total capacity not captured in automated verification snapshot.",
+      "operational_state": "unknown_requires_live_feed",
+      "data_provenance": "VERIFIED_PUBLIC",
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/way/31144296",
+          "verified_at": "2026-12-24",
+          "osm_ref": "way/31144296"
+        },
+        {
+          "source_name": "Lilavati Hospital Contact",
+          "source_url": "https://www.lilavatihospital.com/contact-us",
+          "verified_at": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "holy-family-bandra",
+      "name": "Holy Family Hospital",
+      "short_name": "Holy Family Bandra",
+      "ownership": "trust",
+      "tier": "tertiary",
+      "ward_or_zone": "H/W Ward (Bandra West)",
+      "corridor_region": "western_suburbs",
+      "address": "St. Andrew's Road, Bandra West, Mumbai, Maharashtra",
+      "postal_code": "400050",
+      "location": {
+        "type": "Point",
+        "coordinates": [72.82714, 19.055501]
+      },
+      "phone_boardline": "+91-22-62670555",
+      "phone_emergency": null,
+      "phone_note": "Official contact page lists 24x7 Emergency & Appointments boardline +91-22-62670555.",
+      "website": "https://www.holyfamilyhospital.in/",
+      "has_emergency_dept": true,
+      "specialties": [
+        "emergency",
+        "icu",
+        "cardiac",
+        "neuro",
+        "pediatric",
+        "obstetrics",
+        "orthopedics",
+        "oncology",
+        "nephrology",
+        "gastroenterology",
+        "pulmonology"
+      ],
+      "published_bed_capacity": null,
+      "published_bed_capacity_note": "Static public record omits live operational ICU/ventilator counts; total capacity not captured in automated verification snapshot.",
+      "operational_state": "unknown_requires_live_feed",
+      "data_provenance": "VERIFIED_PUBLIC",
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/way/31213763",
+          "verified_at": "2026-12-24",
+          "osm_ref": "way/31213763"
+        },
+        {
+          "source_name": "Holy Family Hospital Contact",
+          "source_url": "https://www.holyfamilyhospital.in/contact-us",
+          "verified_at": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "breach-candy-south",
+      "name": "Breach Candy Hospital Trust",
+      "short_name": "Breach Candy Hospital",
+      "ownership": "trust",
+      "tier": "tertiary",
+      "ward_or_zone": "D Ward (Breach Candy / Cumballa Hill)",
+      "corridor_region": "south",
+      "address": "60 A, Bhulabhai Desai Road (Warden Road), Mumbai, Maharashtra",
+      "postal_code": "400026",
+      "location": {
+        "type": "Point",
+        "coordinates": [72.804268, 18.972566]
+      },
+      "phone_boardline": "+91-22-23667788",
+      "phone_emergency": "+91-22-62597809",
+      "phone_note": "Official contact page also lists boardline +91-22-69197788 and Blood Bank +91-22-62597820.",
+      "website": "https://www.breachcandyhospital.org/",
+      "has_emergency_dept": true,
+      "specialties": [
+        "emergency",
+        "cardiac",
+        "neuro",
+        "pediatric",
+        "obstetrics",
+        "orthopedics",
+        "oncology",
+        "nephrology",
+        "transplant",
+        "pulmonology"
+      ],
+      "published_bed_capacity": null,
+      "published_bed_capacity_note": "Static public record omits live operational ICU/ventilator counts; total capacity not captured in automated verification snapshot.",
+      "operational_state": "unknown_requires_live_feed",
+      "data_provenance": "VERIFIED_PUBLIC",
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/way/39223162",
+          "verified_at": "2026-12-24",
+          "osm_ref": "way/39223162"
+        },
+        {
+          "source_name": "Breach Candy Hospital Contact",
+          "source_url": "https://www.breachcandyhospital.org/contact-us",
+          "verified_at": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "jaslok-pedder-road",
+      "name": "Jaslok Hospital & Research Centre",
+      "short_name": "Jaslok Hospital",
+      "ownership": "trust",
+      "tier": "quaternary",
+      "ward_or_zone": "D Ward (Pedder Road / Cumballa Hill)",
+      "corridor_region": "south",
+      "address": "15, Dr. Gopalrao Deshmukh Marg (Pedder Road), Mumbai, Maharashtra",
+      "postal_code": "400026",
+      "location": {
+        "type": "Point",
+        "coordinates": [72.809942, 18.971553]
+      },
+      "phone_boardline": "+91-22-40173333",
+      "phone_emergency": "+91-80-62344444",
+      "phone_note": "Official homepage lists Emergency No. 080-62344444 and alternate boardline +91-22-66573333.",
+      "website": "https://www.jaslokhospital.net/",
+      "has_emergency_dept": true,
+      "specialties": [
+        "emergency",
+        "icu",
+        "cardiac",
+        "neuro",
+        "stroke",
+        "pediatric",
+        "obstetrics",
+        "orthopedics",
+        "oncology",
+        "nephrology",
+        "transplant",
+        "gastroenterology",
+        "pulmonology"
+      ],
+      "published_bed_capacity": null,
+      "published_bed_capacity_note": "Static public record omits live operational ICU/ventilator counts; total capacity not captured in automated verification snapshot.",
+      "operational_state": "unknown_requires_live_feed",
+      "data_provenance": "VERIFIED_PUBLIC",
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/way/150485811",
+          "verified_at": "2026-12-24",
+          "osm_ref": "way/150485811"
+        },
+        {
+          "source_name": "Jaslok Hospital",
+          "source_url": "https://www.jaslokhospital.net/",
+          "verified_at": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "saifee-charni-road",
+      "name": "Saifee Hospital",
+      "short_name": "Saifee Hospital",
+      "ownership": "trust",
+      "tier": "tertiary",
+      "ward_or_zone": "D Ward (Charni Road / Girgaon)",
+      "corridor_region": "south",
+      "address": "15/17, Maharshi Karve Marg, Charni Road, Mumbai, Maharashtra",
+      "postal_code": "400004",
+      "location": {
+        "type": "Point",
+        "coordinates": [72.818183, 18.952538]
+      },
+      "phone_boardline": "+91-22-67570111",
+      "phone_emergency": null,
+      "phone_note": "Official homepage also lists +91-22-69515253; direct ER extension not distinguished on fetched page.",
+      "website": "https://www.saifeehospital.com/",
+      "has_emergency_dept": true,
+      "specialties": [
+        "cardiac",
+        "pediatric",
+        "orthopedics",
+        "oncology",
+        "nephrology",
+        "transplant",
+        "pulmonology"
+      ],
+      "published_bed_capacity": null,
+      "published_bed_capacity_note": "Static public record omits live operational ICU/ventilator counts; total capacity not captured in automated verification snapshot.",
+      "operational_state": "unknown_requires_live_feed",
+      "data_provenance": "VERIFIED_PUBLIC",
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/way/56199740",
+          "verified_at": "2026-12-24",
+          "osm_ref": "way/56199740"
+        },
+        {
+          "source_name": "Saifee Hospital",
+          "source_url": "https://www.saifeehospital.com/",
+          "verified_at": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "bhatia-tardeo",
+      "name": "Bhatia Hospital",
+      "short_name": "Bhatia Hospital",
+      "ownership": "trust",
+      "tier": "tertiary",
+      "ward_or_zone": "D Ward (Tardeo)",
+      "corridor_region": "south",
+      "address": "Chikalwadi, J. Dadaji Road (Tukaram Javji Marg), Tardeo, Mumbai, Maharashtra",
+      "postal_code": "400007",
+      "location": {
+        "type": "Point",
+        "coordinates": [72.813509, 18.965677]
+      },
+      "phone_boardline": "+91-22-66660000",
+      "phone_emergency": null,
+      "phone_note": "Official contact page also lists +91-22-66660555, +91-22-66660686, and +91-22-66660687.",
+      "website": "https://www.bhatiahospital.org/",
+      "has_emergency_dept": true,
+      "specialties": ["emergency"],
+      "published_bed_capacity": null,
+      "published_bed_capacity_note": "Static public record omits live operational ICU/ventilator counts; total capacity not captured in automated verification snapshot.",
+      "operational_state": "unknown_requires_live_feed",
+      "data_provenance": "VERIFIED_PUBLIC",
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/node/4209578999",
+          "verified_at": "2026-12-24",
+          "osm_ref": "node/4209578999"
+        },
+        {
+          "source_name": "Bhatia Hospital Contact",
+          "source_url": "https://www.bhatiahospital.org/contact/",
+          "verified_at": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "bombay-hospital-marine-lines",
+      "name": "Bombay Hospital & Medical Research Centre",
+      "short_name": "Bombay Hospital",
+      "ownership": "trust",
+      "tier": "quaternary",
+      "ward_or_zone": "A Ward (New Marine Lines)",
+      "corridor_region": "south",
+      "address": "12, Vithaldas Thackersey Marg, New Marine Lines, Mumbai, Maharashtra",
+      "postal_code": "400020",
+      "location": {
+        "type": "Point",
+        "coordinates": [72.828243, 18.940767]
+      },
+      "phone_boardline": "+91-22-22067676",
+      "phone_emergency": null,
+      "phone_note": "Official contact page also lists +91-22-40511111; direct ER extension not distinguished on fetched snippet.",
+      "website": "https://www.bombayhospital.com/",
+      "has_emergency_dept": true,
+      "specialties": ["emergency"],
+      "published_bed_capacity": null,
+      "published_bed_capacity_note": "Static public record omits live operational ICU/ventilator counts; total capacity not captured in automated verification snapshot.",
+      "operational_state": "unknown_requires_live_feed",
+      "data_provenance": "VERIFIED_PUBLIC",
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/way/46715024",
+          "verified_at": "2026-12-24",
+          "osm_ref": "way/46715024"
+        },
+        {
+          "source_name": "Bombay Hospital Contact",
+          "source_url": "https://www.bombayhospital.com/contact",
+          "verified_at": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "hn-reliance-girgaon",
+      "name": "Sir H. N. Reliance Foundation Hospital and Research Centre",
+      "short_name": "HN Reliance Hospital",
+      "ownership": "trust",
+      "tier": "quaternary",
+      "ward_or_zone": "D Ward (Girgaon / Prarthana Samaj)",
+      "corridor_region": "south",
+      "address": "Raja Ram Mohan Roy Road, Prarthana Samaj, Girgaon, Mumbai, Maharashtra",
+      "postal_code": "400004",
+      "location": {
+        "type": "Point",
+        "coordinates": [72.820205, 18.958765]
+      },
+      "phone_boardline": "+91-22-61305000",
+      "phone_emergency": "+91-22-61305005",
+      "phone_note": "Official contact page also lists Emergency +91-22-35475757 and Boardline +91-22-35475000.",
+      "website": "https://www.rfhospital.org/",
+      "has_emergency_dept": true,
+      "specialties": ["emergency", "cardiac", "transplant"],
+      "published_bed_capacity": null,
+      "published_bed_capacity_note": "Static public record omits live operational ICU/ventilator counts; total capacity not captured in automated verification snapshot.",
+      "operational_state": "unknown_requires_live_feed",
+      "data_provenance": "VERIFIED_PUBLIC",
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/way/288446227",
+          "verified_at": "2026-12-24",
+          "osm_ref": "way/288446227"
+        },
+        {
+          "source_name": "Sir H. N. Reliance Foundation Hospital",
+          "source_url": "https://www.rfhospital.org/contact-us",
+          "verified_at": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "kokilaben-andheri-w",
+      "name": "Kokilaben Dhirubhai Ambani Hospital & Medical Research Institute",
+      "short_name": "Kokilaben Hospital",
+      "ownership": "trust",
+      "tier": "quaternary",
+      "ward_or_zone": "K/W Ward (Four Bungalows, Andheri West)",
+      "corridor_region": "western_suburbs",
+      "address": "Rao Saheb Achutrao Patwardhan Marg, Four Bungalows, Andheri West, Mumbai, Maharashtra",
+      "postal_code": "400053",
+      "location": {
+        "type": "Point",
+        "coordinates": [72.82463, 19.131295]
+      },
+      "phone_boardline": "+91-22-42696969",
+      "phone_emergency": "+91-22-42699999",
+      "phone_note": "Official contact page lists 24 HRS +91-22-42696969 / 71920000 and Emergency +91-22-42699999 / 71920400.",
+      "website": "https://www.kokilabenhospital.com/",
+      "has_emergency_dept": true,
+      "specialties": [
+        "emergency",
+        "icu",
+        "cardiac",
+        "neuro",
+        "pediatric",
+        "oncology",
+        "transplant"
+      ],
+      "published_bed_capacity": null,
+      "published_bed_capacity_note": "Static public record omits live operational ICU/ventilator counts; total capacity not captured in automated verification snapshot.",
+      "operational_state": "unknown_requires_live_feed",
+      "data_provenance": "VERIFIED_PUBLIC",
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/node/7049712542",
+          "verified_at": "2026-12-24",
+          "osm_ref": "node/7049712542"
+        },
+        {
+          "source_name": "Kokilaben Hospital Contact",
+          "source_url": "https://www.kokilabenhospital.com/contacts.html",
+          "verified_at": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "nanavati-max-vile-parle",
+      "name": "Nanavati Max Super Speciality Hospital",
+      "short_name": "Nanavati Max",
+      "ownership": "private",
+      "tier": "quaternary",
+      "ward_or_zone": "K/W Ward (Vile Parle West)",
+      "corridor_region": "western_suburbs",
+      "address": "Swami Vivekanand Road, Vile Parle West, Mumbai, Maharashtra",
+      "postal_code": "400056",
+      "location": {
+        "type": "Point",
+        "coordinates": [72.840012, 19.095968]
+      },
+      "phone_boardline": "+91-22-26267500",
+      "phone_emergency": null,
+      "phone_note": "Phone from OSM contact:phone tag; official website returned HTTP 403 to automated fetch, pending manual confirmation of direct ER extension.",
+      "website": "https://www.nanavatimaxhospital.org/",
+      "has_emergency_dept": null,
+      "specialties": [],
+      "published_bed_capacity": null,
+      "published_bed_capacity_note": "Static public record omits live operational ICU/ventilator counts; total capacity not captured in automated verification snapshot.",
+      "operational_state": "unknown_requires_live_feed",
+      "data_provenance": "VERIFIED_PUBLIC",
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/node/3951526714",
+          "verified_at": "2026-12-24",
+          "osm_ref": "node/3951526714"
+        }
+      ]
+    },
+    {
+      "id": "gleneagles-parel",
+      "name": "Gleneagles Hospital Mumbai (Parel)",
+      "short_name": "Gleneagles Parel",
+      "ownership": "private",
+      "tier": "quaternary",
+      "ward_or_zone": "F/S Ward (Parel)",
+      "corridor_region": "south",
+      "address": "35, Dr. Ernest Borges Marg, Hospital Avenue, Parel, Mumbai, Maharashtra",
+      "postal_code": "400012",
+      "location": {
+        "type": "Point",
+        "coordinates": [72.840501, 18.999443]
+      },
+      "phone_boardline": "+91-22-67670101",
+      "phone_emergency": "+91-22-67670202",
+      "phone_note": "Both numbers verified on official Gleneagles Parel page.",
+      "website": "https://www.gleneagleshospitals.co.in/mumbai/parel",
+      "has_emergency_dept": true,
+      "specialties": [
+        "emergency",
+        "trauma",
+        "cardiac",
+        "cath_lab",
+        "icu",
+        "transplant"
+      ],
+      "published_bed_capacity": null,
+      "published_bed_capacity_note": "Static public record omits live operational ICU/ventilator counts; total capacity not captured in automated verification snapshot.",
+      "operational_state": "unknown_requires_live_feed",
+      "data_provenance": "VERIFIED_PUBLIC",
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/node/5099872961",
+          "verified_at": "2026-12-24",
+          "osm_ref": "node/5099872961"
+        },
+        {
+          "source_name": "Gleneagles Hospital Parel",
+          "source_url": "https://www.gleneagleshospitals.co.in/mumbai/parel",
+          "verified_at": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "wockhardt-mumbai-central",
+      "name": "Wockhardt Hospitals, Mumbai Central",
+      "short_name": "Wockhardt Mumbai Central",
+      "ownership": "private",
+      "tier": "quaternary",
+      "ward_or_zone": "E Ward (Mumbai Central)",
+      "corridor_region": "south",
+      "address": "1877, Dr. Anandrao Nair Marg, Near Agripada Police Station, Mumbai Central, Mumbai, Maharashtra",
+      "postal_code": "400011",
+      "location": {
+        "type": "Point",
+        "coordinates": [72.823965, 18.97521]
+      },
+      "phone_boardline": "+91-22-61784489",
+      "phone_emergency": null,
+      "phone_note": "Appointment page lists +91-22-61784489 and +91-22-40543224; direct ER extension not distinguished on fetched page.",
+      "website": "https://wockhardthospitals.com/mumbai-central",
+      "has_emergency_dept": true,
+      "specialties": ["emergency", "icu", "trauma", "cardiac"],
+      "published_bed_capacity": null,
+      "published_bed_capacity_note": "Static public record omits live operational ICU/ventilator counts; total capacity not captured in automated verification snapshot.",
+      "operational_state": "unknown_requires_live_feed",
+      "data_provenance": "VERIFIED_PUBLIC",
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/way/1289063015",
+          "verified_at": "2026-12-24",
+          "osm_ref": "way/1289063015"
+        },
+        {
+          "source_name": "Wockhardt Mumbai Central",
+          "source_url": "https://wockhardthospitals.com/mumbai-central/appointment",
+          "verified_at": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "sevenhills-marol",
+      "name": "SevenHills Hospital",
+      "short_name": "SevenHills Hospital",
+      "ownership": "private",
+      "tier": "tertiary",
+      "ward_or_zone": "K/E Ward (Marol, Andheri East)",
+      "corridor_region": "western_suburbs",
+      "address": "Marol Maroshi Road, Andheri East, Mumbai, Maharashtra",
+      "postal_code": "400059",
+      "location": {
+        "type": "Point",
+        "coordinates": [72.877973, 19.117733]
+      },
+      "phone_boardline": "+91-22-67676767",
+      "phone_emergency": null,
+      "phone_note": "Phone from OSM tag; official homepage explicitly notes major burns (>10% BSA), organ transplant, and inpatient psychiatry are not available.",
+      "website": "https://www.sevenhillshospital.com/",
+      "has_emergency_dept": true,
+      "specialties": [
+        "emergency",
+        "icu",
+        "cardiac",
+        "neuro",
+        "pediatric",
+        "obstetrics",
+        "orthopedics",
+        "oncology",
+        "nephrology",
+        "gastroenterology"
+      ],
+      "published_bed_capacity": null,
+      "published_bed_capacity_note": "Static public record omits live operational ICU/ventilator counts; total capacity not captured in automated verification snapshot.",
+      "operational_state": "unknown_requires_live_feed",
+      "data_provenance": "VERIFIED_PUBLIC",
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/node/14246457601",
+          "verified_at": "2026-12-24",
+          "osm_ref": "node/14246457601"
+        },
+        {
+          "source_name": "SevenHills Hospital",
+          "source_url": "https://www.sevenhillshospital.com/",
+          "verified_at": "2026-12-24"
+        }
+      ],
+      "excluded_services": [
+        "burns_over_10_pct",
+        "organ_transplant",
+        "inpatient_psychiatry"
+      ]
+    },
+    {
+      "id": "fortis-mulund",
+      "name": "Fortis Hospital, Mulund",
+      "short_name": "Fortis Mulund",
+      "ownership": "private",
+      "tier": "quaternary",
+      "ward_or_zone": "T Ward (Mulund West)",
+      "corridor_region": "eastern_suburbs",
+      "address": "Mulund Goregaon Link Road, Bhandup / Mulund West, Mumbai, Maharashtra",
+      "postal_code": "400078",
+      "location": {
+        "type": "Point",
+        "coordinates": [72.941654, 19.161642]
+      },
+      "phone_boardline": null,
+      "phone_emergency": null,
+      "phone_note": "Official website returned HTTP 403 to automated fetch and OSM had no phone tag; omitted pending manual verification.",
+      "website": "https://www.fortishealthcare.com/india/fortis-hospital-in-mulund-maharashtra",
+      "has_emergency_dept": true,
+      "specialties": ["emergency"],
+      "published_bed_capacity": null,
+      "published_bed_capacity_note": "Static public record omits live operational ICU/ventilator counts; total capacity not captured in automated verification snapshot.",
+      "operational_state": "unknown_requires_live_feed",
+      "data_provenance": "VERIFIED_PUBLIC",
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/way/627628780",
+          "verified_at": "2026-12-24",
+          "osm_ref": "way/627628780"
+        }
+      ]
+    },
+    {
+      "id": "jupiter-thane",
+      "name": "Jupiter Hospital, Thane",
+      "short_name": "Jupiter Thane",
+      "ownership": "private",
+      "tier": "quaternary",
+      "ward_or_zone": "Thane West",
+      "corridor_region": "thane",
+      "address": "Eastern Express Highway, Service Road, Opp. Flower Valley, Thane West, Maharashtra",
+      "postal_code": "400602",
+      "location": {
+        "type": "Point",
+        "coordinates": [72.97241, 19.209587]
+      },
+      "phone_boardline": "+91-22-21725555",
+      "phone_emergency": null,
+      "phone_note": "Official Thane page also lists +91-22-62975555 and +91-22-21725650; OSM had typo 2221725540.",
+      "website": "https://www.jupiterhospital.com/thane/",
+      "has_emergency_dept": true,
+      "specialties": [
+        "cardiac",
+        "neuro",
+        "pediatric",
+        "obstetrics",
+        "orthopedics",
+        "oncology",
+        "nephrology",
+        "transplant",
+        "gastroenterology",
+        "pulmonology"
+      ],
+      "published_bed_capacity": null,
+      "published_bed_capacity_note": "Static public record omits live operational ICU/ventilator counts; total capacity not captured in automated verification snapshot.",
+      "operational_state": "unknown_requires_live_feed",
+      "data_provenance": "VERIFIED_PUBLIC",
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/way/898024674",
+          "verified_at": "2026-12-24",
+          "osm_ref": "way/898024674"
+        },
+        {
+          "source_name": "Jupiter Hospital Thane",
+          "source_url": "https://www.jupiterhospital.com/thane/",
+          "verified_at": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "apollo-navi-mumbai",
+      "name": "Apollo Hospitals, Navi Mumbai",
+      "short_name": "Apollo Navi Mumbai",
+      "ownership": "private",
+      "tier": "quaternary",
+      "ward_or_zone": "CBD Belapur (Navi Mumbai)",
+      "corridor_region": "navi_mumbai",
+      "address": "Plot # 13, Parsik Hill Road, Off Uran Road, Sector 23, CBD Belapur, Navi Mumbai, Maharashtra",
+      "postal_code": "400614",
+      "location": {
+        "type": "Point",
+        "coordinates": [73.02909, 19.020466]
+      },
+      "phone_boardline": "+91-22-33503350",
+      "phone_emergency": null,
+      "phone_note": "Phone from OSM tag; official site TLS handshake failed on automated fetch, pending manual confirmation of direct ER extension.",
+      "website": null,
+      "has_emergency_dept": true,
+      "specialties": ["emergency"],
+      "published_bed_capacity": null,
+      "published_bed_capacity_note": "Static public record omits live operational ICU/ventilator counts; total capacity not captured in automated verification snapshot.",
+      "operational_state": "unknown_requires_live_feed",
+      "data_provenance": "VERIFIED_PUBLIC",
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/way/566277100",
+          "verified_at": "2026-12-24",
+          "osm_ref": "way/566277100"
+        }
+      ]
+    }
+  ],
+  "flood_zones": [
+    {
+      "id": "hindmata-junction",
+      "name": "Hindmata Junction (Dadar East / Parel)",
+      "hazard_type": "waterlogging",
+      "severity_tier": "critical",
+      "default_penalty_seconds": 900,
+      "centroid": {
+        "type": "Point",
+        "coordinates": [72.841798, 19.009329]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [72.840468, 19.007892],
+            [72.843128, 19.007892],
+            [72.843128, 19.010766],
+            [72.840468, 19.010766],
+            [72.840468, 19.007892]
+          ]
+        ]
+      },
+      "historical_note": "Low-lying saucer-shaped depression along Dr. Babasaheb Ambedkar Road (F/S Ward) known for chronic monsoon flooding; polygon is a bounding buffer centered on the verified OSM Hindmata Flyover/Cinema corridor.",
+      "operational_state": "static_baseline_requires_live_feed",
+      "data_provenance": "VERIFIED_PUBLIC",
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/way/102170847",
+          "verified_at": "2026-12-24",
+          "osm_ref": "way/102170847"
+        },
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/node/9739425791",
+          "verified_at": "2026-12-24",
+          "osm_ref": "node/9739425791"
+        }
+      ]
+    },
+    {
+      "id": "gandhi-market-matunga",
+      "name": "Gandhi Market (Matunga East)",
+      "hazard_type": "waterlogging",
+      "severity_tier": "critical",
+      "default_penalty_seconds": 900,
+      "centroid": {
+        "type": "Point",
+        "coordinates": [72.859223, 19.035246]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [72.857988, 19.033899],
+            [72.860458, 19.033899],
+            [72.860458, 19.036593],
+            [72.857988, 19.036593],
+            [72.857988, 19.033899]
+          ]
+        ]
+      },
+      "historical_note": "Chronic waterlogging stretch on Dr. Babasaheb Ambedkar Road immediately south of Sion Hospital (F/N Ward); polygon is a bounding buffer centered on the verified OSM Gandhi Market node.",
+      "operational_state": "static_baseline_requires_live_feed",
+      "data_provenance": "VERIFIED_PUBLIC",
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/node/9788462274",
+          "verified_at": "2026-12-24",
+          "osm_ref": "node/9788462274"
+        }
+      ]
+    },
+    {
+      "id": "kings-circle-matunga",
+      "name": "King's Circle / Maheshwari Udyan",
+      "hazard_type": "waterlogging",
+      "severity_tier": "high",
+      "default_penalty_seconds": 600,
+      "centroid": {
+        "type": "Point",
+        "coordinates": [72.855631, 19.026898]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [72.854396, 19.02573],
+            [72.856866, 19.02573],
+            [72.856866, 19.028066],
+            [72.854396, 19.028066],
+            [72.854396, 19.02573]
+          ]
+        ]
+      },
+      "historical_note": "Frequent monsoon waterlogging intersection linking Sion, Matunga, and Dadar along Dr. Babasaheb Ambedkar Road; polygon is a bounding buffer centered on the verified OSM node.",
+      "operational_state": "static_baseline_requires_live_feed",
+      "data_provenance": "VERIFIED_PUBLIC",
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/node/9715925017",
+          "verified_at": "2026-12-24",
+          "osm_ref": "node/9715925017"
+        }
+      ]
+    },
+    {
+      "id": "milan-subway-santacruz",
+      "name": "Milan Subway (Santacruz West)",
+      "hazard_type": "waterlogging",
+      "severity_tier": "critical",
+      "default_penalty_seconds": 1200,
+      "centroid": {
+        "type": "Point",
+        "coordinates": [72.842833, 19.09045]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [72.841407, 19.089372],
+            [72.844259, 19.089372],
+            [72.844259, 19.091528],
+            [72.841407, 19.091528],
+            [72.841407, 19.089372]
+          ]
+        ]
+      },
+      "historical_note": "Underpass beneath the Western Railway tracks connecting Santacruz West and Western Express Highway that routinely closes during heavy rainfall; polygon is a bounding buffer centered on the verified OSM way.",
+      "operational_state": "static_baseline_requires_live_feed",
+      "data_provenance": "VERIFIED_PUBLIC",
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/way/39532540",
+          "verified_at": "2026-12-24",
+          "osm_ref": "way/39532540"
+        }
+      ]
+    },
+    {
+      "id": "andheri-subway-west",
+      "name": "Andheri Subway (Andheri West / East Connection)",
+      "hazard_type": "waterlogging",
+      "severity_tier": "critical",
+      "default_penalty_seconds": 1200,
+      "centroid": {
+        "type": "Point",
+        "coordinates": [72.84698, 19.119285]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [72.845459, 19.118117],
+            [72.848501, 19.118117],
+            [72.848501, 19.120453],
+            [72.845459, 19.120453],
+            [72.845459, 19.118117]
+          ]
+        ]
+      },
+      "historical_note": "Major east-west railway underpass prone to rapid submergence and traffic closure during high-intensity monsoon rain; polygon is a bounding buffer centered on the verified OSM Andheri subway connection node.",
+      "operational_state": "static_baseline_requires_live_feed",
+      "data_provenance": "VERIFIED_PUBLIC",
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/node/1646774128",
+          "verified_at": "2026-12-24",
+          "osm_ref": "node/1646774128"
+        },
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/way/666090416",
+          "verified_at": "2026-12-24",
+          "osm_ref": "way/666090416"
+        }
+      ]
+    },
+    {
+      "id": "sion-circle",
+      "name": "Sion Circle",
+      "hazard_type": "waterlogging",
+      "severity_tier": "high",
+      "default_penalty_seconds": 600,
+      "centroid": {
+        "type": "Point",
+        "coordinates": [72.863491, 19.042733]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [72.862161, 19.041475],
+            [72.864821, 19.041475],
+            [72.864821, 19.043991],
+            [72.862161, 19.043991],
+            [72.862161, 19.041475]
+          ]
+        ]
+      },
+      "historical_note": "Arterial junction where Eastern Express Highway approaches Sion Hospital and Dharavi; regularly waterlogged during high-tide monsoon events.",
+      "operational_state": "static_baseline_requires_live_feed",
+      "data_provenance": "VERIFIED_PUBLIC",
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/way/1235473849",
+          "verified_at": "2026-12-24",
+          "osm_ref": "way/1235473849"
+        }
+      ]
+    },
+    {
+      "id": "dadar-tt-circle",
+      "name": "Dadar TT (Khodadad Circle)",
+      "hazard_type": "waterlogging",
+      "severity_tier": "high",
+      "default_penalty_seconds": 600,
+      "centroid": {
+        "type": "Point",
+        "coordinates": [72.84802, 19.018119]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [72.846785, 19.016951],
+            [72.849255, 19.016951],
+            [72.849255, 19.019287],
+            [72.846785, 19.019287],
+            [72.846785, 19.016951]
+          ]
+        ]
+      },
+      "historical_note": "Major central Mumbai junction connecting Tilak Bridge, Dr. Babasaheb Ambedkar Road, and Parel hospital corridor; recurrent monsoon pooling zone.",
+      "operational_state": "static_baseline_requires_live_feed",
+      "data_provenance": "VERIFIED_PUBLIC",
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/way/1235236199",
+          "verified_at": "2026-12-24",
+          "osm_ref": "way/1235236199"
+        }
+      ]
+    },
+    {
+      "id": "kurla-station-west-lbs",
+      "name": "Kurla Station West / LBS Marg Corridor",
+      "hazard_type": "waterlogging",
+      "severity_tier": "high",
+      "default_penalty_seconds": 750,
+      "centroid": {
+        "type": "Point",
+        "coordinates": [72.880284, 19.065817]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [72.878573, 19.06438],
+            [72.881995, 19.06438],
+            [72.881995, 19.067254],
+            [72.878573, 19.067254],
+            [72.878573, 19.06438]
+          ]
+        ]
+      },
+      "historical_note": "Low-lying L Ward corridor adjacent to Mithi River and Kurla Railway Station affected by tidal backup during heavy monsoon rain; polygon is a bounding buffer centered on the verified OSM station way.",
+      "operational_state": "static_baseline_requires_live_feed",
+      "data_provenance": "VERIFIED_PUBLIC",
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/way/122303852",
+          "verified_at": "2026-12-24",
+          "osm_ref": "way/122303852"
+        }
+      ]
+    }
+  ],
+  "corridors": [
+    {
+      "id": "western-express-highway",
+      "name": "Western Express Highway (WEH)",
+      "road_class": "arterial_highway",
+      "connects": "Bandra Kalanagar to Dahisar (Western Suburbs)",
+      "reference_point": {
+        "type": "Point",
+        "coordinates": [72.845899, 19.085039]
+      },
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/way/46417995",
+          "verified_at": "2026-12-24",
+          "osm_ref": "way/46417995"
+        }
+      ]
+    },
+    {
+      "id": "eastern-express-highway",
+      "name": "Eastern Express Highway (EEH)",
+      "road_class": "arterial_highway",
+      "connects": "Sion to Thane (Eastern Suburbs & Thane)",
+      "reference_point": {
+        "type": "Point",
+        "coordinates": [72.955682, 19.152682]
+      },
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/way/52514696",
+          "verified_at": "2026-12-24",
+          "osm_ref": "way/52514696"
+        }
+      ]
+    },
+    {
+      "id": "sion-panvel-highway",
+      "name": "Sion-Panvel Highway",
+      "road_class": "arterial_highway",
+      "connects": "Sion to Navi Mumbai / CBD Belapur via Vashi Bridge",
+      "reference_point": {
+        "type": "Point",
+        "coordinates": [72.99239, 19.069155]
+      },
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/way/632161906",
+          "verified_at": "2026-12-24",
+          "osm_ref": "way/632161906"
+        }
+      ]
+    },
+    {
+      "id": "bandra-worli-sea-link",
+      "name": "Rajiv Gandhi Sea Link (Bandra-Worli Sea Link)",
+      "road_class": "bridge_expressway",
+      "connects": "Bandra West to Worli",
+      "reference_point": {
+        "type": "Point",
+        "coordinates": [72.819866, 19.041045]
+      },
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/way/1595929295",
+          "verified_at": "2026-12-24",
+          "osm_ref": "way/1595929295"
+        }
+      ]
+    },
+    {
+      "id": "mumbai-coastal-road",
+      "name": "Mumbai Coastal Road",
+      "road_class": "coastal_expressway",
+      "connects": "Marine Drive / South Mumbai to Worli",
+      "reference_point": {
+        "type": "Point",
+        "coordinates": [72.811096, 19.001823]
+      },
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/way/625655179",
+          "verified_at": "2026-12-24",
+          "osm_ref": "way/625655179"
+        }
+      ]
+    },
+    {
+      "id": "atal-setu-mthl",
+      "name": "Mumbai Trans Harbour Link (Atal Setu)",
+      "road_class": "bridge_expressway",
+      "connects": "Sewri (South Mumbai) to Nhava Sheva (Navi Mumbai)",
+      "reference_point": {
+        "type": "Point",
+        "coordinates": [72.862082, 18.999164]
+      },
+      "sources": [
+        {
+          "source_name": "OpenStreetMap",
+          "source_url": "https://www.openstreetmap.org/way/1084307347",
+          "verified_at": "2026-12-24",
+          "osm_ref": "way/1084307347"
+        }
+      ]
+    }
+  ]
+}
