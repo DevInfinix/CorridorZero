@@ -1,215 +1,117 @@
-import {
-  Activity,
-  ArrowRight,
-  LockKeyhole,
-  MapPin,
-  ShieldAlert,
-  ShieldCheck,
-} from "lucide-react";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import { BrandMark } from "../components/BrandMark";
-import { SignInDialog } from "../components/SignInDialog";
-import { StatusBadge } from "../components/StatusBadge";
-import { useOperationalStore } from "../lib/operational-store";
-import type { SessionRole } from "../lib/operational-types";
-
-function destinationForRole(role: SessionRole): string {
-  if (role === "ER_COORDINATOR") {
-    return "/er";
-  }
-  if (role === "DISPATCH_OPERATOR") {
-    return "/hospitals";
-  }
-  return "/route";
-}
+import { AuthModal } from "../components/AuthModal";
+import { CorridorMark } from "../components/StitchTopBar";
+import { useOperationalStore, useShellSummary } from "../lib/operational-store";
 
 export function LandingPage() {
   const navigate = useNavigate();
-  const cityMeta = useOperationalStore((s) => s.cityMeta);
-  const hospitalCount = useOperationalStore((s) => s.hospitals.length);
   const setMode = useOperationalStore((s) => s.setMode);
-  const [signInOpen, setSignInOpen] = useState(false);
+  const { cityName, hospitalCount, floodsActive, session } = useShellSummary();
+  const [authOpen, setAuthOpen] = useState(false);
 
-  const handleExploreSimulation = () => {
+  function handleExploreSimulation() {
     setMode("simulation");
     void navigate("/route");
-  };
+  }
 
   return (
-    <div className="min-h-screen bg-[var(--surface)] text-[var(--on-surface)]">
-      <a href="#entry-main" className="cz-skip-link">
-        Skip to entry options
-      </a>
+    <div className="spatial-grid-stage relative flex min-h-dvh w-full flex-col overflow-x-clip text-on-surface">
+      <div
+        className="spatial-grid-lines pointer-events-none fixed inset-0 opacity-45"
+        aria-hidden="true"
+      />
+      <div
+        className="cinema-vignette pointer-events-none fixed inset-0"
+        aria-hidden="true"
+      />
 
-      <main
-        id="entry-main"
-        className="mx-auto flex min-h-screen w-full max-w-[var(--max-shell-width)] flex-col"
-      >
-        <header className="flex h-16 shrink-0 items-center justify-between border-b border-[var(--outline)] px-5 sm:px-8">
-          <div className="flex items-center gap-2.5">
-            <BrandMark className="h-7 w-7 shrink-0" />
-            <span className="text-base font-semibold tracking-tight text-[var(--on-surface)]">
-              CorridorZero
+      <div className="relative z-10 flex min-h-dvh w-full flex-col justify-between p-4 sm:p-6">
+        <header className="flex flex-wrap items-center justify-between gap-2">
+          <div className="liquid-pill flex min-h-11 items-center gap-2 rounded-full px-3.5">
+            <CorridorMark />
+            <span className="text-[15px] tracking-tight">
+              <span className="font-normal">Corridor</span>
+              <span className="font-light text-muted-mineral">Zero</span>
             </span>
           </div>
-          <StatusBadge tone="neutral" icon={<MapPin className="h-3.5 w-3.5" />}>
-            Mumbai City Pack
-          </StatusBadge>
+
+          <div className="smoked-pill flex min-h-11 items-center gap-2 rounded-full px-3.5 font-mono text-[10px] uppercase tracking-[0.09em] text-muted-mineral">
+            <span
+              className={`h-1.5 w-1.5 rounded-full ${
+                floodsActive ? "bg-signal-vermilion" : "bg-surgical-emerald"
+              }`}
+              aria-hidden="true"
+            />
+            <span>{cityName.split(" ")[0] ?? cityName} · Simulation</span>
+          </div>
         </header>
 
-        <div className="grid flex-1 grid-cols-1 lg:grid-cols-2">
-          {/* Left Panel: Live Sandbox */}
+        <main className="flex flex-1 items-center justify-center py-8">
           <section
-            aria-labelledby="sandbox-heading"
-            className="cz-panel-grid relative flex flex-col justify-between gap-8 border-b border-[var(--outline)] bg-[var(--surface)] p-6 sm:p-10 lg:border-r lg:border-b-0 lg:p-14"
+            aria-label="CorridorZero entry"
+            className="liquid-glass flex w-full max-w-xl flex-col gap-5 rounded-3xl p-6 sm:p-8"
           >
-            <div className="max-w-lg space-y-5">
-              <StatusBadge
-                tone="ochre"
-                icon={<Activity className="h-3.5 w-3.5" />}
-              >
-                Simulated capacity and tracks
-              </StatusBadge>
-
-              <h1
-                id="sandbox-heading"
-                className="text-3xl leading-[1.12] font-semibold tracking-tight text-[var(--on-surface)] [overflow-wrap:break-word] sm:text-4xl lg:text-[2.75rem]"
-              >
-                Emergency transfers routed past floods and full ICUs.
+            <div className="flex flex-col gap-2">
+              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.09em] text-muted-mineral">
+                Basalt &amp; Signal · Inter-Hospital Transfer Command
+              </p>
+              <h1 className="font-display text-[clamp(2.5rem,7vw,4.5rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.02em] text-on-surface">
+                CorridorZero
               </h1>
-
-              <p className="text-base leading-relaxed text-[var(--muted-mineral)]">
-                Test ambulance routing, 15-minute ICU bed soft-locks, and ER
-                pre-alerts inside an isolated Mumbai sandbox.
+              <p className="max-w-md text-[14px] font-light leading-relaxed text-muted-mineral">
+                Flood-aware emergency routing, atomic ICU bed soft-locks, and
+                real-time ER pre-alerts across verified hospital corridors.
               </p>
-
-              <div className="pt-2">
-                <button
-                  type="button"
-                  onClick={handleExploreSimulation}
-                  className="cz-press inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-[var(--radius-sm)] bg-[var(--surgical-emerald)] px-6 text-sm font-semibold text-[var(--surface)] hover:opacity-92"
-                >
-                  <span>Explore Live Simulation</span>
-                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                </button>
-              </div>
             </div>
 
-            <dl className="grid max-w-lg grid-cols-2 gap-3 sm:grid-cols-3">
-              <div className="rounded-[var(--radius-md)] border border-[var(--outline)] bg-[var(--surface-container)] p-3.5">
-                <dt className="text-xs text-[var(--muted-mineral)]">
-                  Verified hospitals
-                </dt>
-                <dd className="mt-1 font-mono text-2xl font-semibold text-[var(--on-surface)] tabular-nums">
-                  {hospitalCount}
-                </dd>
-              </div>
-              <div className="rounded-[var(--radius-md)] border border-[var(--outline)] bg-[var(--surface-container)] p-3.5">
-                <dt className="text-xs text-[var(--muted-mineral)]">
-                  Flood zones
-                </dt>
-                <dd className="mt-1 font-mono text-2xl font-semibold text-[var(--on-surface)] tabular-nums">
-                  {cityMeta.floodZones.length}
-                </dd>
-              </div>
-              <div className="col-span-2 rounded-[var(--radius-md)] border border-[var(--outline)] bg-[var(--surface-container)] p-3.5 sm:col-span-1">
-                <dt className="text-xs text-[var(--muted-mineral)]">
-                  EMS corridors
-                </dt>
-                <dd className="mt-1 font-mono text-2xl font-semibold text-[var(--on-surface)] tabular-nums">
-                  {cityMeta.corridors.length}
-                </dd>
-              </div>
-            </dl>
-          </section>
-
-          {/* Right Panel: Operational Platform */}
-          <section
-            aria-labelledby="operations-heading"
-            className="flex flex-col justify-between gap-8 bg-[var(--surface-container)] p-6 sm:p-10 lg:p-14"
-          >
-            <div className="max-w-lg space-y-5">
-              <StatusBadge
-                tone="emerald"
-                icon={<LockKeyhole className="h-3.5 w-3.5" />}
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <button
+                type="button"
+                onClick={handleExploreSimulation}
+                className="liquid-cta flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-[13px] font-semibold"
               >
-                Role-scoped preview access
-              </StatusBadge>
-
-              <h2
-                id="operations-heading"
-                className="text-3xl leading-[1.12] font-semibold tracking-tight text-[var(--on-surface)] [overflow-wrap:break-word] sm:text-4xl lg:text-[2.75rem]"
+                <span>Explore Live Simulation</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setAuthOpen(true)}
+                className="liquid-pill flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-[13px] font-medium text-on-surface transition-colors hover:bg-white/[0.08]"
               >
-                Operational platform for crews and ER bays.
-              </h2>
-
-              <p className="text-base leading-relaxed text-[var(--muted-mineral)]">
-                Enter as Paramedic, ER Coordinator, or Dispatch Operator to
-                coordinate handoffs across the shared portal state.
-              </p>
-
-              <div className="pt-2">
-                <button
-                  type="button"
-                  onClick={() => setSignInOpen(true)}
-                  className="cz-press inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-[var(--radius-sm)] bg-[var(--signal-vermilion)] px-6 text-sm font-semibold text-[var(--surface)] hover:opacity-92"
-                >
-                  <span>Sign In to Operations</span>
-                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-                </button>
-              </div>
+                <ShieldCheck
+                  className="h-4 w-4 text-surgical-emerald"
+                  aria-hidden="true"
+                />
+                <span>
+                  {session
+                    ? "Manage Operations Session"
+                    : "Sign In to Operations"}
+                </span>
+              </button>
             </div>
 
-            <div className="max-w-lg space-y-4">
-              <div className="rounded-[var(--radius-md)] border border-[var(--outline)] bg-[var(--surface-elevated)] p-4">
-                <div className="flex items-center gap-2 text-sm font-medium text-[var(--on-surface)]">
-                  <ShieldAlert
-                    className="h-4 w-4 shrink-0 text-[var(--tactical-ochre)]"
-                    aria-hidden="true"
-                  />
-                  <span>Data provenance</span>
-                </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-[var(--muted-mineral)]">
-                  Static facility records verified{" "}
-                  <span className="font-mono tabular-nums text-[var(--on-surface)]">
-                    {cityMeta.verifiedAt}
-                  </span>{" "}
-                  from public sources. Live ICU beds, traffic, and auth connect
-                  in Milestone M2.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[var(--muted-mineral)]">
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck
-                    className="h-3.5 w-3.5 shrink-0 text-[var(--surgical-emerald)]"
-                    aria-hidden="true"
-                  />
-                  <span>DPDPA 2023 Sec 7(f)</span>
-                </span>
-                <span className="inline-flex flex-wrap items-center gap-1.5">
-                  <span>Helplines</span>
-                  {cityMeta.emergencyNumbers.map((item) => (
-                    <span
-                      key={item.number}
-                      className="rounded-[var(--radius-sm)] border border-[var(--outline)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[var(--on-surface)] tabular-nums"
-                    >
-                      {item.number}
-                    </span>
-                  ))}
-                </span>
-              </div>
+            <div className="matte-card flex flex-wrap items-center justify-between gap-2 rounded-[10px] px-3.5 py-2.5 font-mono text-[10px] uppercase tracking-[0.07em] text-muted-mineral">
+              <span>{hospitalCount} Verified Hospitals · City Pack</span>
+              <span className="text-tactical-ochre">
+                Beds &amp; Tracks Simulated
+              </span>
             </div>
           </section>
-        </div>
-      </main>
+        </main>
 
-      <SignInDialog
-        open={signInOpen}
-        onClose={() => setSignInOpen(false)}
-        onSuccess={(role) => {
-          void navigate(destinationForRole(role));
+        <footer className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.08em] text-recessed-slate">
+          <span>DPDPA 2023 Sec 7(f) · Clinical Fields Only</span>
+          <span>Live API &amp; Role Auth in Milestone M2</span>
+        </footer>
+      </div>
+
+      <AuthModal
+        open={authOpen}
+        onClose={() => setAuthOpen(false)}
+        onAuthenticated={() => {
+          void navigate("/route");
         }}
       />
     </div>

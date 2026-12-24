@@ -1,5 +1,3 @@
-/* hallmark: v2.0.0 | theme: custom (docs/design.md locked tokens) | genre: utilitarian-clinical | scope: landing+shell */
-/* critique: Flat three-tier dark surfaces, hairline outlines, Manrope + JetBrains Mono, tabular numerals, zero marketing clutter. */
 @import "@fontsource-variable/manrope";
 @import "@fontsource-variable/jetbrains-mono";
 @import "tailwindcss";
@@ -7,36 +5,45 @@
 :root {
   color-scheme: dark;
 
-  /* Surfaces */
+  /* Basalt & Signal — Stitch project 12682688452510701458 */
   --surface: #090c0b;
   --surface-container: #121816;
   --surface-elevated: #18201d;
-
-  /* Foreground & Structure */
   --on-surface: #f1f3f2;
   --muted-mineral: #8e9b97;
   --recessed-slate: #57635f;
   --outline: #252e2b;
 
-  /* Semantic Accents */
-  --surgical-emerald: #2fd18c;
+  /* Functional Signal Accents */
   --signal-vermilion: #e86f3a;
+  --surgical-emerald: #2fd18c;
   --tactical-ochre: #d9a13b;
   --arterial-crimson: #dc4c4c;
 
+  /* Smoked Glass Surfaces */
+  --glass-bg: rgba(14, 19, 18, 0.76);
+  --glass-pill-bg: rgba(14, 19, 18, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-border-top: rgba(255, 255, 255, 0.13);
+  --glass-border-bottom: rgba(255, 255, 255, 0.04);
+
   /* Typography */
+  --font-display: "Barlow Condensed", "Manrope Variable", "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Motion Curves */
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-
-  /* Radii & Spacing */
+  /* Radii */
   --radius-sm: 6px;
+  --radius-default: 8px;
   --radius-md: 10px;
-  --radius-lg: 14px;
-  --max-shell-width: 1440px;
+  --radius-lg: 16px;
+  --radius-card: 24px;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --ease-state: ease-out;
+  --ease-surface: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 1, 1);
 
   font-family: var(--font-sans);
   color: var(--on-surface);
@@ -48,16 +55,23 @@
 
 @theme inline {
   --color-surface: var(--surface);
+  --color-on-surface: var(--on-surface);
   --color-surface-container: var(--surface-container);
   --color-surface-elevated: var(--surface-elevated);
-  --color-on-surface: var(--on-surface);
+  --color-primary: var(--on-surface);
+  --color-on-primary: var(--surface);
   --color-muted-mineral: var(--muted-mineral);
   --color-recessed-slate: var(--recessed-slate);
   --color-outline: var(--outline);
-  --color-surgical-emerald: var(--surgical-emerald);
   --color-signal-vermilion: var(--signal-vermilion);
+  --color-on-signal-vermilion: var(--surface);
+  --color-surgical-emerald: var(--surgical-emerald);
+  --color-on-surgical-emerald: var(--surface);
   --color-tactical-ochre: var(--tactical-ochre);
+  --color-on-tactical-ochre: var(--surface);
   --color-arterial-crimson: var(--arterial-crimson);
+  --color-on-arterial-crimson: var(--surface);
+  --font-display: var(--font-display);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
 }
@@ -90,42 +104,192 @@ body {
   outline-offset: 2px;
 }
 
-.cz-press {
-  transition: transform 140ms var(--ease-out), background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+/* Smoked frosted glass floating dock (DESIGN.md) */
+.smoked-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-top-color: var(--glass-border-top);
+  border-bottom-color: var(--glass-border-bottom);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.56);
 }
 
-.cz-press:active:not(:disabled) {
-  transform: scale(0.98);
+/* Compact smoked-glass capsule */
+.smoked-pill {
+  background: var(--glass-pill-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom-color: var(--glass-border-bottom);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
 }
 
-.cz-dialog-backdrop {
-  background-color: color-mix(in srgb, var(--surface) 78%, transparent);
+/* Stitch refractive glass dock with masked 1px diagonal specular rim */
+.liquid-glass {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(14, 19, 18, 0.72) 48%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  backdrop-filter: blur(20px) saturate(165%) brightness(1.06);
+  -webkit-backdrop-filter: blur(20px) saturate(165%) brightness(1.06);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.18),
+    inset 0 -1px 1.5px rgba(255, 255, 255, 0.05),
+    0 24px 48px rgba(0, 0, 0, 0.5);
 }
 
-.cz-panel-grid {
-  background-image: linear-gradient(to right, var(--outline) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--outline) 1px, transparent 1px);
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(255, 255, 255, 0.07) 30%,
+    rgba(255, 255, 255, 0.03) 54%,
+    rgba(255, 255, 255, 0.16) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.liquid-pill {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(14, 19, 18, 0.68) 48%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  backdrop-filter: blur(16px) saturate(165%) brightness(1.08);
+  -webkit-backdrop-filter: blur(16px) saturate(165%) brightness(1.08);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.18),
+    inset 0 -1px 1.5px rgba(255, 255, 255, 0.05),
+    0 14px 30px rgba(0, 0, 0, 0.4);
+}
+
+.liquid-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(255, 255, 255, 0.06) 32%,
+    rgba(255, 255, 255, 0.03) 55%,
+    rgba(255, 255, 255, 0.18) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Raised inner glass bubble for active nav tab */
+.liquid-tab-active {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.09) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 4px 12px rgba(0, 0, 0, 0.24);
+}
+
+/* Luminous frosted-white / soft-emerald primary CTA */
+.liquid-cta {
+  background: linear-gradient(
+    135deg,
+    rgba(241, 243, 242, 0.96),
+    rgba(208, 242, 227, 0.92)
+  );
+  color: var(--surface);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 10px 26px rgba(47, 209, 140, 0.18);
+  transition: transform 120ms var(--ease-state), filter 120ms var(--ease-state);
+}
+
+.liquid-cta:hover {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+}
+
+.liquid-cta:active {
+  transform: translateY(0);
+}
+
+/* Solid matte inner cards (never double-blurred) */
+.matte-card {
+  background-color: var(--surface-container);
+  border: 1px solid rgba(241, 243, 242, 0.07);
+}
+
+.emerald-lock-card {
+  background-color: var(--surface-container);
+  border: 1px solid rgba(47, 209, 140, 0.36);
+  box-shadow: inset 0 1px 0 rgba(47, 209, 140, 0.1);
+}
+
+.crimson-wash {
+  background-color: rgba(220, 76, 76, 0.09);
+  border: 1px solid rgba(220, 76, 76, 0.3);
+}
+
+.dot-grid-well {
+  background-color: #0b100f;
+  background-image: radial-gradient(rgba(142, 155, 151, 0.18) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+
+.spatial-grid-stage {
+  background:
+    radial-gradient(ellipse 72% 62% at 52% 44%, #121c19 0%, #090c0b 72%),
+    var(--surface);
+}
+
+.spatial-grid-lines {
+  background-image:
+    linear-gradient(to right, rgba(37, 46, 43, 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 46, 43, 0.45) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
-.cz-surface-tint-emerald {
-  background-color: color-mix(in srgb, var(--surgical-emerald) 10%, var(--surface-container));
-  border-color: color-mix(in srgb, var(--surgical-emerald) 40%, var(--outline));
+.cinema-vignette {
+  background: radial-gradient(
+    ellipse 72% 68% at 50% 44%,
+    rgba(9, 12, 11, 0.06) 36%,
+    rgba(9, 12, 11, 0.54) 82%,
+    rgba(9, 12, 11, 0.9) 100%
+  );
 }
 
-.cz-surface-tint-ochre {
-  background-color: color-mix(in srgb, var(--tactical-ochre) 10%, var(--surface-container));
-  border-color: color-mix(in srgb, var(--tactical-ochre) 42%, var(--outline));
+.thin-scroll::-webkit-scrollbar {
+  width: 3px;
 }
-
-.cz-surface-tint-vermilion {
-  background-color: color-mix(in srgb, var(--signal-vermilion) 10%, var(--surface-container));
-  border-color: color-mix(in srgb, var(--signal-vermilion) 42%, var(--outline));
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
 }
-
-.cz-surface-tint-crimson {
-  background-color: color-mix(in srgb, var(--arterial-crimson) 12%, var(--surface-container));
-  border-color: color-mix(in srgb, var(--arterial-crimson) 48%, var(--outline));
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(142, 155, 151, 0.25);
+  border-radius: 9999px;
 }
 
 .cz-skip-link {

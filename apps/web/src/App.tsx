@@ -1,5 +1,5 @@
 import { Navigate, Route, Routes } from "react-router";
-import { PortalShell } from "./components/PortalShell";
+import { AppShell } from "./components/AppShell";
 import { ErPortalPage } from "./pages/ErPortalPage";
 import { HospitalsPage } from "./pages/HospitalsPage";
 import { LandingPage } from "./pages/LandingPage";
@@ -10,7 +10,7 @@ export function App() {
   return (
     <Routes>
       <Route path="/" element={<LandingPage />} />
-      <Route element={<PortalShell />}>
+      <Route element={<AppShell />}>
         <Route path="/route" element={<LiveRoutePage />} />
         <Route path="/hospitals" element={<HospitalsPage />} />
         <Route path="/er" element={<ErPortalPage />} />
