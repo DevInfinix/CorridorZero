@@ -92,3 +92,15 @@ Every shipped screen must pass these checks before PR approval:
 - **Data states:** Ship explicit empty, loading, error, degraded, and offline states for every data view.
 - **Mobile reflow:** Zero horizontal overflow at 320px width and 200% zoom.
 - **Honest metrics:** Never display invented response times, hospital counts, uptime claims, or testimonials. Label simulation numbers clearly.
+
+## 7. Removed & Deferred Pre-Stitch Controls (Backlog Suggestions)
+
+To achieve 1:1 visual fidelity with the three exported Stitch screens (`node_2602167719618004936`, `node_881967842526167193`, `node_599301344448250759`), the following pre-Stitch controls were removed from active routes and are preserved here as backlog options:
+
+- **Shared `AppShell` padded frame & `StitchTopBar`:** Removed outer `p-3 sm:p-4 lg:p-5` wrapper so each screen owns the full `100vw x 100dvh` canvas with its own Stitch header bar and floating dock.
+- **Top-bar `Sign In` button & `AuthModal` role switcher:** Not present in Stitch reference headers; reintroduce behind a dedicated ops auth flow when backend RBAC routes ship.
+- **Top-bar traffic level cycler (`normal` / `congested` / `severe`):** Replaced by Stitch's `Mumbai · Heavy Rain · Avoiding Floods` conditions popover (`Flood Detour Polygons` and `Simulate Tunnel Signal Loss` toggles).
+- **Persistent `Offline tunnel queue active` banner chip:** Scoped inside the Live Route Card A banner when tunnel simulation is toggled on instead of permanently occupying top chrome.
+- **Separate `Reset bearing` map button:** Stitch Live Route uses the compact `2D/3D` top-right toggle plus `Layers`, `Zoom in`, `Zoom out`, and `Recenter` pills.
+- **Verbose multi-row hospital filter bar & comparison table on `/hospitals`:** Replaced by Stitch's sleek top-center search + specialty dropdown capsule, monumental hero, 3-card lower glass trio, and bottom numbered hospital switcher dock.
+- **Old `LiveRoutePage` / `HospitalsPage` / `ErPortalPage` legacy sub-components:** Kept untouched in `apps/web/src/components/` for now to avoid broad unrelated deletions; prune after PR #29 merges and live API wiring lands.
