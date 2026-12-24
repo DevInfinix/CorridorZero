@@ -48,7 +48,7 @@ Optical glass panels and pills use the shared SVG `#liquid-refraction` filter mo
 
 ## 3. Direct Entry Route (`/`)
 
-The entry route (`/`) renders `LiveRoutePage` directly inside `AppShell`, while keeping `/route`, `/hospitals`, `/er`, and `/track/:token` active. `LandingPage.tsx` remains in `apps/web/src/pages/` as a deferred backlog option tracked in [`docs/ops-and-roadmap.md`](ops-and-roadmap.md).
+The entry route (`/`) renders `LiveRoutePage` directly full-bleed, while keeping `/route`, `/hospitals`, `/er`, and `/track/:token` active. Modal dialogs are split into `apps/web/src/components/route/LiveRouteModals.tsx` and `apps/web/src/components/er/ErPortalModals.tsx`. An optional onboarding/welcome entry route remains a deferred backlog option tracked in [`docs/ops-and-roadmap.md`](ops-and-roadmap.md).
 
 Static Stitch hospital and ER bay imagery lives under `apps/web/public/stitch/` with `manifest.json` as the single mapping table. Newly added hospitals fall back through `apps/web/src/lib/hospital-images.ts` (local manifest -> cached Wikipedia `pageimages` API -> fallback image) and can be prefetched with `scripts/fetch-hospital-images.mjs`.
 
@@ -103,4 +103,4 @@ To achieve 1:1 visual fidelity with the three exported Stitch screens (`node_260
 - **Persistent `Offline tunnel queue active` banner chip:** Scoped inside the Live Route Card A banner when tunnel simulation is toggled on instead of permanently occupying top chrome.
 - **Separate `Reset bearing` map button:** Stitch Live Route uses the compact `2D/3D` top-right toggle plus `Layers`, `Zoom in`, `Zoom out`, and `Recenter` pills.
 - **Verbose multi-row hospital filter bar & comparison table on `/hospitals`:** Replaced by Stitch's sleek top-center search + specialty dropdown capsule, monumental hero, 3-card lower glass trio, and bottom numbered hospital switcher dock.
-- **Old `LiveRoutePage` / `HospitalsPage` / `ErPortalPage` legacy sub-components:** Kept untouched in `apps/web/src/components/` for now to avoid broad unrelated deletions; prune after PR #29 merges and live API wiring lands.
+- **Old `LiveRoutePage` / `HospitalsPage` / `ErPortalPage` legacy sub-components:** Pruned after PR #29 merged along with unused pre-Stitch shell (`AppShell`, `StitchTopBar`, `AuthModal`, `LandingPage`), unused `lib/format.ts` / `lib/utils.ts`, dead CSS rules, and unused UI dependencies. Shared live modules (`operational-store.ts`, `simulation-adapter.ts`, `er-helpers.ts`, `hospital-images.ts`, `stitch-data.ts`, `LiveRouteMap.tsx`, `StitchBrandMark.tsx`) remain intact.

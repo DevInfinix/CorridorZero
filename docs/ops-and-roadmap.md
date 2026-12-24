@@ -56,10 +56,9 @@ Worktree hygiene rules:
 
 ### Deferred UI / Backlog Suggestions
 
-- **Split-screen `LandingPage` (`apps/web/src/pages/LandingPage.tsx`):** Route `/` now lands directly on `LiveRoutePage` for immediate Stitch parity across `/`, `/route`, `/hospitals`, and `/er`. Reintroducing an optional marketing/onboarding entry route (for example `/welcome` or a role-switcher gate) is deferred to a future backlog item.
+- **Split-screen onboarding / welcome route:** Route `/` lands directly on `LiveRoutePage` for Stitch parity across `/`, `/route`, `/hospitals`, and `/er`. The legacy `LandingPage.tsx` file was removed in cleanup; reintroducing an optional marketing/onboarding entry route (for example `/welcome` or a role-switcher gate) is deferred to a future backlog item.
 - **Remaining Mumbai hospital photography:** Six hospitals and three ER bay slots ship locally under `apps/web/public/stitch/`. Use `bun scripts/fetch-hospital-images.mjs --write` or the client-side `resolveHospitalImage` fallback to populate the remaining 18 Mumbai City Pack facilities in a follow-up pass.
-- **ArcGIS token-backed imagery:** Optional `VITE_ARCGIS_API_KEY` support is wired in `apps/web/src/components/route/MumbaiMapCanvas.tsx` (defaulting to keyless tiles); provision a scoped production key only if tile rate limits require it.
-- **Full per-page Stitch rebuilds:** Live Route, Hospitals, and ER Portal 1:1 layout rebuilds ship in parallel follow-up PRs after this base PR merges.
+- **ArcGIS token-backed imagery:** Optional `VITE_ARCGIS_API_KEY` support is wired in `apps/web/src/components/route/LiveRouteMap.tsx` (defaulting to keyless tiles); provision a scoped production key only if tile rate limits require it.
 
 ## 5. Approved OmniRoute Model Permission Matrix
 
