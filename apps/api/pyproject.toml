@@ -3,7 +3,7 @@ name = "corridorzero-api"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
-    "fastapi[standard]>=0.115",
+    "fastapi[standard]>=0.168.3",
     "uvicorn[standard]>=0.34",
     "pydantic-settings>=2.7",
     "sqlalchemy>=2.0",
