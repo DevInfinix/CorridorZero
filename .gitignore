@@ -82,6 +82,5 @@ input_file_*
 SOUL.md
 MEMORY.md
 !.vscode/extensions.json
-.impeccable/
 apps/api/.venv/
 apps/api/__pycache__/

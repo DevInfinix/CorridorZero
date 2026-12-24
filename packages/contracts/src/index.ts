@@ -13,5 +13,6 @@ export * from "./triage";
 export * from "./readiness";
 export * from "./lock";
 export * from "./pre-alert";
+export * from "./cache-quota";
 export * from "./telemetry";
 export * from "./json-schema";
