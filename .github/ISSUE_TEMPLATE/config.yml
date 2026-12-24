@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a Security or Privacy Vulnerability
+    url: https://github.com/DevInfinix/CorridorZero/security/advisories/new
+    about: Submit security or DPDPA privacy issues privately via GitHub Security Advisories.
+  - name: Security Policy
+    url: https://github.com/DevInfinix/CorridorZero/blob/main/SECURITY.md
+    about: Review supported versions, response timelines, and privacy safeguards.
+  - name: Contributing Guide
+    url: https://github.com/DevInfinix/CorridorZero/blob/main/CONTRIBUTING.md
+    about: Check branch naming, commit rules, and local verification commands.
