@@ -72,15 +72,17 @@ All schema definitions live under `apps/api/` and evolve exclusively through ver
 
 | Table | Key Columns | Spatial / Index Strategy |
 | --- | --- | --- |
-| `city_packs` | `id`, `slug`, `name`, `bbox`, `data_source`, `verified_at` | Unique `slug`; `GIST(bbox)` |
-| `hospitals` | `id`, `city_pack_id`, `name`, `tier`, `location`, `capabilities` (JSONB), `data_provenance` | `GIST(location)` (`geography(Point, 4326)`) |
-| `icu_beds` | `id`, `hospital_id`, `bed_class`, `state`, `locked_by_transfer_id`, `lock_expires_at`, `version` | Partial index on `(hospital_id, bed_class) WHERE state = 'AVAILABLE'` |
-| `hazard_polygons` | `id`, `city_pack_id`, `hazard_type`, `severity`, `penalty_seconds`, `geom`, `valid_until` | `GIST(geom)` (`geometry(Polygon, 4326)`) |
-| `transfers` | `id`, `city_pack_id`, `acuity`, `required_capability`, `origin`, `selected_hospital_id`, `state`, `handover_at`, `purge_after` | Index on `(state, purge_after)` for scheduled cleanup |
+| `city_packs` | `id`, `slug`, `name`, `country`, `timezone`, `bbox`, `bbox_coords`, `data_provenance`, `operational_status`, `verified_at` | Unique `slug`; `GIST(bbox)` (`geometry(Polygon, 4326)`) |
+| `hospitals` | `id`, `city_pack_id`, `name`, `short_name`, `ownership`, `tier`, `location`, `specialties` (JSONB), `data_provenance`, `operational_state` | `GIST(location)` (`geometry(Point, 4326)`) |
+| `flood_zones` | `id`, `city_pack_id`, `name`, `hazard_type`, `severity_tier`, `default_penalty_seconds`, `centroid`, `geometry`, `elevation_m`, `seasonal_active`, `valid_until` | `GIST(centroid)` (`geometry(Point, 4326)`); `GIST(geometry)` (`geometry(Polygon, 4326)`) |
+| `corridors` | `id`, `city_pack_id`, `name`, `road_class`, `connects`, `reference_point`, `geometry`, `base_travel_seconds`, `length_meters` | `GIST(reference_point)` (`geometry(Point, 4326)`); `GIST(geometry)` (`geometry(LineString, 4326)`, nullable) |
+| `transfers` | `id`, `city_pack_id`, `acuity`, `age_band`, `required_capability`, `chief_complaint_scrubbed`, `origin`, `selected_hospital_id`, `status`, `ttdc_total_seconds`, `ttdc_breakdown` (JSONB), `handover_at`, `purge_after` | `GIST(origin)`; index on `(status, purge_after)` for scheduled cleanup; unique `idempotency_key` |
+| `icu_beds` | `id`, `hospital_id`, `bed_class`, `state`, `locked_by_transfer_id`, `lock_expires_at`, `version`, `data_provenance` | Partial index on `(hospital_id, bed_class) WHERE state = 'AVAILABLE'`; index on `(state, lock_expires_at)` |
 | `bed_lock_events` | `id`, `bed_id`, `transfer_id`, `from_state`, `to_state`, `actor_role`, `reason`, `created_at` | Append-only audit table; index on `(transfer_id, created_at)` |
-| `audit_logs` | `id`, `actor_id`, `actor_role`, `action`, `resource_type`, `resource_id`, `meta` (PII-scrubbed), `created_at` | Append-only; zero UPDATE/DELETE grants for app role |
+| `pre_alerts` | `id`, `transfer_id`, `hospital_id`, `sse_seq` (identity), `bay_status`, `acuity`, `eta_seconds`, `lock_expires_at`, `scrubbed_summary` | Unique `sse_seq`; index on `(hospital_id, sse_seq)` for SSE `Last-Event-ID` replay |
+| `audit_logs` | `id`, `actor_id`, `actor_role`, `action`, `resource_type`, `resource_id`, `meta` (JSONB, PII-scrubbed), `created_at` | Append-only; zero UPDATE/DELETE grants for app role; index on `(resource_type, resource_id, created_at)` |
 
-PostGIS queries operate on EPSG:4326 coordinates. `hazard_polygons` are filtered with `ST_Intersects(route_geom, hazard_geom)` and `valid_until > now()`.
+PostGIS queries operate on EPSG:4326 coordinates. `flood_zones` are filtered with `ST_Intersects(route_geom, geometry)` and `(valid_until IS NULL OR valid_until > now())` when `seasonal_active = true`. SQLAlchemy 2 models live under `apps/api/app/models/`, session helpers under `apps/api/app/db/`, and the initial migration is `apps/api/alembic/versions/20261224_0001_initial_postgis_schema.py`. The idempotent City Pack seeder (`uv run python -m app.seed --city-pack data/city-packs/mumbai.json`, supporting `--dry-run`) upserts static City Pack records via `ON CONFLICT (id) DO UPDATE` and inserts baseline `icu_beds` tagged `SIMULATION` via `ON CONFLICT (id) DO NOTHING` so live lock state is never overwritten.
 
 ## 3. TTDC Matching Math and Monsoon Flood-Routing Penalties
 
@@ -94,7 +96,7 @@ TTDC(h) = T_travel(origin, h)
 ```
 
 - **`T_travel`:** Estimated drive time in seconds from the ambulance origin (or referring facility) to hospital `h` using the highest healthy routing tier.
-- **`T_flood_penalty`:** Sum of severity-weighted delays for each active `hazard_polygons` intersection along the route geometry. Standing water, blocked subways, and monsoon waterlogging zones add explicit seconds or trigger detour re-routing. Impassable (`severity = 'CLOSED'`) polygons force a route exclusion penalty (`+10,000s` or hard filter when an alternate exists).
+- **`T_flood_penalty`:** Sum of severity-weighted delays for each active `flood_zones` intersection along the route geometry. Standing water, blocked subways, and monsoon waterlogging zones add explicit seconds or trigger detour re-routing. Impassable (`severity_tier = 'closed'`) polygons force a route exclusion penalty (`+10,000s` or hard filter when an alternate exists).
 - **`T_bay_prep`:** Expected door-to-bed handoff time derived from receiving ER status and required specialty team activation (for example, stroke CT readiness or trauma bay prep).
 - **`T_uncertainty_buffer`:** Conservative slack added when traffic telemetry falls back to cached or free-flow routing estimates, so clinicians see honest confidence intervals rather than falsely precise ETAs.
 
