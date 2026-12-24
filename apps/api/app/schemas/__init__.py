@@ -1,3 +1,11 @@
+from app.schemas.cache_quota import (
+    CachedProviderResponse,
+    CacheTier,
+    CircuitBreakerState,
+    ProviderName,
+    ProviderQuotaStatus,
+    QuotaWindow,
+)
 from app.schemas.city_pack import CityPack, Corridor, EmergencyNumber, FloodZone, Hospital
 from app.schemas.geo import GeoJsonPoint, GeoJsonPolygon, Provenance
 from app.schemas.lock import (
@@ -28,6 +36,9 @@ __all__ = [
     "BedLockConflictFallback",
     "BedLockEvent",
     "BedLockRequest",
+    "CacheTier",
+    "CachedProviderResponse",
+    "CircuitBreakerState",
     "CityPack",
     "Corridor",
     "CorridorStatus",
@@ -41,6 +52,9 @@ __all__ = [
     "LockStateChangedEvent",
     "PreAlertCreatedEvent",
     "Provenance",
+    "ProviderName",
+    "ProviderQuotaStatus",
+    "QuotaWindow",
     "RouteEtaUpdatedEvent",
     "SseEventEnvelope",
     "TriageRequest",

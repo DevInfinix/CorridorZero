@@ -1,4 +1,8 @@
 import { z } from "zod";
+import {
+  CachedProviderResponseSchema,
+  ProviderQuotaStatusSchema,
+} from "./cache-quota";
 import { CityPackSchema } from "./city-pack";
 import {
   BedLockEventSchema,
@@ -33,6 +37,12 @@ export function generateContractsJsonSchemas() {
       target: "draft-2020-12",
     }),
     CorridorStatus: z.toJSONSchema(CorridorStatusSchema, {
+      target: "draft-2020-12",
+    }),
+    ProviderQuotaStatus: z.toJSONSchema(ProviderQuotaStatusSchema, {
+      target: "draft-2020-12",
+    }),
+    CachedProviderResponse: z.toJSONSchema(CachedProviderResponseSchema, {
       target: "draft-2020-12",
     }),
   };
