@@ -1,0 +1,74 @@
+> **Related docs:** [AGENTS.md](../AGENTS.md) (rules, skills, and gates) | [Architecture](architecture.md) (system design and routing) | [Design](design.md) (tokens, layout, and UI)
+
+# CorridorZero Operations and Roadmap
+
+This document tracks milestone scope, worktree topology, GitHub workflow, MCP conventions, and approved model assignments for CorridorZero.
+
+## 1. Milestones (M0 through M4)
+
+Milestone names mirror the repository's GitHub milestones exactly.
+
+| Milestone | Scope | Primary Deliverables |
+| --- | --- | --- |
+| **M0: Production Foundation** | Repository bootstrap, living documentation, monorepo tooling, CI checks, and Mumbai City Pack contracts. | Issues `#1` (docs and agent specs), `#2` (Bun monorepo, hooks, workspace skeletons), `#3` (GitHub Actions CI, Dependabot, templates), `#4` (verified Mumbai City Pack and shared Zod/Pydantic schemas). |
+| **M1: UI-First Portals & Interactive Sandbox** | Split-screen landing page, Live Route, Hospitals, and ER Portal deployed to Cloudflare Pages with interactive simulation mode. | Token-compliant portals aligned to the Stitch M1 reference, offline simulation state, 1-tap `Choose another hospital` override, and honest simulation badges. |
+| **M2: Clinical Routing Core & Neon PostGIS API** | FastAPI service, Neon PostgreSQL/PostGIS schema, ACID ICU bed soft-locks, role-based auth, SSE events, and cached routing APIs deployed to Render. | Alembic migrations, PostGIS flood polygon filtering, TTDC scorer, `SELECT ... FOR UPDATE` 15-min lock transactions with Rank #2 fallback, `cache.py` / `quota.py` guard, and SSE stream endpoint. |
+| **M3: Real-Time Ops, Telemetry & Field Readiness** | Live traffic/flood ingestion, offline queue FSM, voice triage, ESP32 corridor telemetry contract, and DPDPA audit logging. | TomTom/ORS/Valhalla/Open-Meteo adapters, IndexedDB 4-state offline tunnel FSM, scrubbed triage notes, HMAC-signed ESP32-S3 telemetry contract, and 15-minute post-handover purge job. |
+| **M4: Multi-City Packs, Hardening & Production Launch** | Additional City Packs, load and concurrency verification, security review, observability, and production launch. | Verified additional metros, concurrent bed-claim stress tests, ESP32-S3 vehicle rollout readiness, alerting dashboards, and production launch checks. |
+
+## 2. Orca Worktree and Branch Topology
+
+Every issue runs in an isolated Orca worktree branched off `main`. Branch prefixes reflect ownership area:
+
+| Prefix | Scope | Example |
+| --- | --- | --- |
+| `docs/<n>-slug` | Living docs, `AGENTS.md`, `README.md`, governance files | `docs/1-architecture-and-agent-specs` |
+| `infra/<n>-slug` | Monorepo tooling, Bun/uv scripts, hooks, CI workflows | `infra/2-monorepo-tooling-and-hooks` |
+| `contracts/<n>-slug` | Shared Zod/Pydantic schemas and verified City Packs | `contracts/4-mumbai-city-pack-schemas` |
+| `web/<n>-slug` | Client PWA portals, tokens, offline FSM, simulation mode | `web/12-live-route-portal` |
+| `api/<n>-slug` | FastAPI endpoints, PostGIS queries, migrations, SSE, caching | `api/18-acid-bed-soft-lock` |
+
+Worktree hygiene rules:
+
+- One active issue per worktree and branch.
+- Open PRs against `main` with `Closes #<n>` in the body and zero AI trailers.
+- Never push directly to `main` and never merge your own PR.
+- Keep `/assets/` untracked and untouched in every worktree.
+
+## 3. GitHub Workflow and Projects v2 Board
+
+- **Repository:** `https://github.com/DevInfinix/CorridorZero`
+- **Projects v2 board:** `CorridorZero Engineering` (tracks Backlog, Ready, In Progress, In Review, and Done across M0 through M4).
+- **CLI prerequisite:** Managing the Projects v2 board via GitHub CLI requires the `project` scope. Run `gh auth refresh -s project` before attempting board queries or updates if `gh project` returns a scope error.
+- **Labels:** Combine area (`area:docs`, `area:infra`, `area:contracts`, `area:web`, `area:api`), type (`type:feature`, `type:fix`, `type:chore`), and priority (`priority:p0`, `priority:p1`, `priority:p2`).
+- **PR checks:** Every PR must pass `bun run check` (or equivalent GitHub Actions jobs once Issue `#3` lands) and include the 8-phase gate summary from `AGENTS.md`.
+
+## 4. MCP Protocol
+
+| MCP Server | When to Use | Guardrails |
+| --- | --- | --- |
+| **Context7** | Before writing or reviewing code against fast-moving libraries, frameworks, or SDKs | Prefer Context7 over memory for API signatures and defaults |
+| **GitHub** | Issues, milestones, labels, PR creation, review comments, and status checks | Read existing PR templates first; never add AI trailers |
+| **Stitch** | Reading reference screens during Milestone M1 UI builds | Cross-check project `12682688452510701458` against `docs/design.md` tokens |
+| **Orca CLI** | Worktree management, terminal control, and multi-agent coordination | Ask owner permission before spawning unapproved workers or models |
+
+## 5. Approved OmniRoute Model Permission Matrix
+
+The table below records owner-approved model assignments for the current Milestone M0 wave. **Any future unapproved wave, new worker spawn, or model swap requires asking the owner first** using the OmniRoute Model-Selection Permission Gate in [`AGENTS.md`](../AGENTS.md).
+
+| Worktree | Issue | Branch | Approved Model | Notes |
+| --- | --- | --- | --- | --- |
+| Worktree 1 (`wt1-docs-specs`) | `#1` | `docs/1-architecture-and-agent-specs` | `omniroute/agy/gemini-helium-high` | Docs, agent specs, cross-links, humanized README |
+| Worktree 2 | `#2` | `infra/2-monorepo-tooling-and-hooks` | `omniroute/chatgpt/gpt-6-luna-medium` | Owner override from `high` to `medium`; switched from OpenRouter after credit limit |
+| Worktree 3 | `#3` | `infra/3-*` (pending creation) | `omniroute/agy/gemini-helium-medium` | GitHub Actions CI, Dependabot, issue/PR templates |
+| Worktree 4 | `#4` | `contracts/4-*` (pending creation) | `omniroute/agy/gemini-helium-high` | Live web/browser verification for accurate Mumbai City Pack data; zero dummy data |
+
+## 6. Deployment Topology Summary
+
+| Surface | Host | Domain | Notes |
+| --- | --- | --- | --- |
+| Client PWA | Cloudflare Pages | `corridorzero.thesamstudios.in` | Static Vite build with SPA fallback and service worker |
+| Backend API | Render | `api.corridorzero.thesamstudios.in` | FastAPI + Uvicorn, Alembic migrations run on release |
+| Database | Neon PostgreSQL + PostGIS | Private connection string via env | Branch per environment; zero local Docker dependency |
+
+Never commit credentials or live connection strings. Document every new environment variable in `.env.example` within the same PR that reads it.
