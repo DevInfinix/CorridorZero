@@ -8,7 +8,7 @@ dependencies = [
     "pydantic-settings>=2.7",
     "sqlalchemy>=2.0",
     "geoalchemy2>=0.17",
-    "psycopg[binary]>=3.2",
+    "psycopg[binary]>=3.3.10",
     "alembic>=1.14",
     "httpx>=0.28",
 ]
