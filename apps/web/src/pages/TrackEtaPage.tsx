@@ -1,7 +1,7 @@
 import { Droplets, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
-import { CorridorMark } from "../components/StitchTopBar";
+import { StitchBrandMark } from "../components/StitchBrandMark";
 import {
   CORRIDOR_STEPS,
   projectFamilyEtaView,
@@ -43,7 +43,7 @@ export function TrackEtaPage() {
             to="/"
             className="flex min-h-11 items-center gap-2 text-on-surface"
           >
-            <CorridorMark />
+            <StitchBrandMark className="h-4 w-6" />
             <span className="text-[14px] tracking-tight">
               <span className="font-normal">Corridor</span>
               <span className="font-light text-muted-mineral">Zero</span>
