@@ -37,6 +37,8 @@ EXPECTED_TABLES = {
     "bed_lock_events",
     "pre_alerts",
     "audit_logs",
+    "users",
+    "sessions",
 }
 
 
@@ -124,7 +126,7 @@ def _render_alembic_sql(fn: str, target: str) -> str:
 
 def test_initial_migration_upgrade_and_downgrade_sql() -> None:
     up_sql = _render_alembic_sql("upgrade", "head")
-    down_sql = _render_alembic_sql("downgrade", "20261224_0001:base")
+    down_sql = _render_alembic_sql("downgrade", "head:base")
 
     assert "CREATE EXTENSION IF NOT EXISTS postgis;" in up_sql
 

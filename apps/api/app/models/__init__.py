@@ -1,3 +1,8 @@
+from app.models.auth import (
+    SessionRecord,
+    UserRecord,
+    UserRoleEnum,
+)
 from app.models.city_pack import (
     CityPackRecord,
     CorridorRecord,
@@ -52,6 +57,9 @@ __all__ = [
     "IcuBedRecord",
     "OperationalStateEnum",
     "PreAlertRecord",
+    "SessionRecord",
     "TransferRecord",
     "TransferStatusEnum",
+    "UserRecord",
+    "UserRoleEnum",
 ]
