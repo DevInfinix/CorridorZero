@@ -78,28 +78,39 @@ const EMPTY_FEATURE_COLLECTION = {
   features: [],
 };
 
+const ARCGIS_KEYLESS_IMAGERY_TILE =
+  "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
+const ARCGIS_KEYED_IMAGERY_TILE =
+  "https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
+const ARCGIS_ROADS_TILE =
+  "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}";
+
+function resolveArcGisImageryTileUrl(apiKey?: string): string {
+  const trimmed = apiKey?.trim();
+  return trimmed
+    ? `${ARCGIS_KEYED_IMAGERY_TILE}?token=${encodeURIComponent(trimmed)}`
+    : ARCGIS_KEYLESS_IMAGERY_TILE;
+}
+
 /**
  * Inline dark mineral basalt style so MapLibre loads instantaneously without
- * fetching an external style.json. Uses Esri World Imagery + Transportation
- * dark-graded natively to Basalt & Signal (no API key required).
+ * fetching an external style.json. Defaults to keyless Esri World Imagery +
+ * Reference/World_Transportation dark-graded to Basalt & Signal, and upgrades
+ * World_Imagery to ibasemaps-api.arcgis.com when VITE_ARCGIS_API_KEY is set.
  */
 const BASALT_MAP_STYLE: StyleSpecification = {
   version: 8,
   sources: {
     "esri-imagery": {
       type: "raster",
-      tiles: [
-        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-      ],
+      tiles: [resolveArcGisImageryTileUrl(import.meta.env.VITE_ARCGIS_API_KEY)],
       tileSize: 256,
       maxzoom: 19,
       attribution: "Tiles © Esri",
     },
     "esri-roads": {
       type: "raster",
-      tiles: [
-        "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}",
-      ],
+      tiles: [ARCGIS_ROADS_TILE],
       tileSize: 256,
       maxzoom: 19,
     },

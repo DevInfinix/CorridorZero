@@ -6,21 +6,31 @@
   color-scheme: dark;
 
   /* Basalt & Signal — Stitch project 12682688452510701458 */
+  --obsidian: #060908;
+  --basalt: #090c0b;
   --surface: #090c0b;
   --surface-container: #121816;
   --surface-elevated: #18201d;
-  --on-surface: #f1f3f2;
-  --muted-mineral: #8e9b97;
+  --alabaster: #f5f7f7;
+  --on-surface: #f5f7f7;
+  --silver: #b2beba;
+  --silver-cinema: #b5c1bd;
+  --muted-mineral: #b2beba;
   --recessed-slate: #57635f;
   --outline: #252e2b;
 
   /* Functional Signal Accents */
-  --signal-vermilion: #e86f3a;
-  --surgical-emerald: #2fd18c;
-  --tactical-ochre: #d9a13b;
-  --arterial-crimson: #dc4c4c;
+  --vermilion: #ec723b;
+  --signal-vermilion: #ec723b;
+  --emerald: #30d590;
+  --surgical-emerald: #30d590;
+  --amber-soft: #e0a84b;
+  --amber-cinema: #d9a13b;
+  --tactical-ochre: #e0a84b;
+  --crimson: #e54d4d;
+  --arterial-crimson: #e54d4d;
 
-  /* Smoked Glass Surfaces */
+  /* Smoked Glass Fallbacks (TrackEtaPage & utility views) */
   --glass-bg: rgba(14, 19, 18, 0.76);
   --glass-pill-bg: rgba(14, 19, 18, 0.72);
   --glass-border: rgba(255, 255, 255, 0.08);
@@ -28,16 +38,18 @@
   --glass-border-bottom: rgba(255, 255, 255, 0.04);
 
   /* Typography */
-  --font-display: "Barlow Condensed", "Manrope Variable", "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: "Barlow Condensed", "Manrope Variable", "Manrope", sans-serif;
+  --font-sans: "Manrope", "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Radii */
   --radius-sm: 6px;
   --radius-default: 8px;
   --radius-md: 10px;
+  --radius-inner: 14px;
   --radius-lg: 16px;
-  --radius-card: 24px;
+  --radius-vitals: 24px;
+  --radius-card: 26px;
   --radius-pill: 9999px;
 
   /* Motion */
@@ -46,34 +58,50 @@
   --ease-exit: cubic-bezier(0.3, 0, 1, 1);
 
   font-family: var(--font-sans);
-  color: var(--on-surface);
-  background-color: var(--surface);
+  color: var(--alabaster);
+  background-color: var(--obsidian);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
 
 @theme inline {
+  --color-obsidian: var(--obsidian);
+  --color-basalt: var(--basalt);
   --color-surface: var(--surface);
-  --color-on-surface: var(--on-surface);
   --color-surface-container: var(--surface-container);
   --color-surface-elevated: var(--surface-elevated);
-  --color-primary: var(--on-surface);
-  --color-on-primary: var(--surface);
+  --color-alabaster: var(--alabaster);
+  --color-on-surface: var(--on-surface);
+  --color-silver: var(--silver);
   --color-muted-mineral: var(--muted-mineral);
   --color-recessed-slate: var(--recessed-slate);
   --color-outline: var(--outline);
+  --color-vermilion: var(--vermilion);
   --color-signal-vermilion: var(--signal-vermilion);
   --color-on-signal-vermilion: var(--surface);
+  --color-emerald: var(--emerald);
   --color-surgical-emerald: var(--surgical-emerald);
   --color-on-surgical-emerald: var(--surface);
+  --color-amber-soft: var(--amber-soft);
   --color-tactical-ochre: var(--tactical-ochre);
   --color-on-tactical-ochre: var(--surface);
+  --color-crimson: var(--crimson);
   --color-arterial-crimson: var(--arterial-crimson);
   --color-on-arterial-crimson: var(--surface);
+  --color-primary: var(--on-surface);
+  --color-on-primary: var(--surface);
   --font-display: var(--font-display);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
+  --radius-card: var(--radius-card);
+  --radius-vitals: var(--radius-vitals);
+  --radius-inner: var(--radius-inner);
+  --radius-pill: var(--radius-pill);
+}
+
+[hidden] {
+  display: none !important;
 }
 
 *,
@@ -86,11 +114,11 @@ html,
 body {
   margin: 0;
   padding: 0;
+  width: 100%;
   min-width: 320px;
-  min-height: 100%;
-  overflow-x: clip;
-  background-color: var(--surface);
-  color: var(--on-surface);
+  height: 100%;
+  background-color: var(--obsidian);
+  color: var(--alabaster);
   font-family: var(--font-sans);
 }
 
@@ -100,46 +128,48 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--surgical-emerald);
+  outline: 2px solid var(--emerald);
   outline-offset: 2px;
 }
 
-/* Smoked frosted glass floating dock (DESIGN.md) */
+/* Smoked frosted glass (legacy/track view) */
 .smoked-glass {
   background: var(--glass-bg);
-  backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
   border: 1px solid var(--glass-border);
   border-top-color: var(--glass-border-top);
   border-bottom-color: var(--glass-border-bottom);
   box-shadow: 0 24px 48px rgba(0, 0, 0, 0.56);
 }
 
-/* Compact smoked-glass capsule */
 .smoked-pill {
   background: var(--glass-pill-bg);
-  backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-bottom-color: var(--glass-border-bottom);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
 }
 
-/* Stitch refractive glass dock with masked 1px diagonal specular rim */
+@layer components {
+/* Optical Liquid Glass Physics — Live Route 1:1 (scale=7) */
 .liquid-glass {
   position: relative;
   background: linear-gradient(
     135deg,
     rgba(255, 255, 255, 0.08) 0%,
-    rgba(14, 19, 18, 0.72) 48%,
-    rgba(255, 255, 255, 0.04) 100%
+    rgba(18, 25, 27, 0.26) 46%,
+    rgba(255, 255, 255, 0.05) 100%
   );
-  backdrop-filter: blur(20px) saturate(165%) brightness(1.06);
-  -webkit-backdrop-filter: blur(20px) saturate(165%) brightness(1.06);
+  -webkit-backdrop-filter: blur(18px) saturate(195%) brightness(1.12);
+  backdrop-filter: url(#liquid-refraction) blur(18px) saturate(195%) brightness(1.12);
   box-shadow:
     inset 0 1px 1px rgba(255, 255, 255, 0.18),
-    inset 0 -1px 1.5px rgba(255, 255, 255, 0.05),
-    0 24px 48px rgba(0, 0, 0, 0.5);
+    inset 0 -1px 1.5px rgba(255, 255, 255, 0.06),
+    inset 2px 0 8px rgba(255, 255, 255, 0.03),
+    inset -2px 0 8px rgba(255, 255, 255, 0.03),
+    0 24px 48px rgba(0, 0, 0, 0.42);
 }
 
 .liquid-glass::before {
@@ -150,10 +180,11 @@ body {
   border-radius: inherit;
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.26) 0%,
-    rgba(255, 255, 255, 0.07) 30%,
-    rgba(255, 255, 255, 0.03) 54%,
-    rgba(255, 255, 255, 0.16) 100%
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.07) 28%,
+    rgba(255, 255, 255, 0.03) 52%,
+    rgba(255, 255, 255, 0.1) 78%,
+    rgba(255, 255, 255, 0.22) 100%
   );
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
@@ -163,20 +194,34 @@ body {
   pointer-events: none;
 }
 
+.liquid-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(120% 75% at 10% 0%, rgba(255, 255, 255, 0.08) 0%, transparent 52%),
+    radial-gradient(90% 70% at 92% 100%, rgba(190, 235, 255, 0.05) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+/* Sheer Liquid Glass Capsules & Pills — Live Route 1:1 */
 .liquid-pill {
   position: relative;
   background: linear-gradient(
     135deg,
     rgba(255, 255, 255, 0.09) 0%,
-    rgba(14, 19, 18, 0.68) 48%,
+    rgba(20, 28, 30, 0.24) 48%,
     rgba(255, 255, 255, 0.05) 100%
   );
-  backdrop-filter: blur(16px) saturate(165%) brightness(1.08);
-  -webkit-backdrop-filter: blur(16px) saturate(165%) brightness(1.08);
+  -webkit-backdrop-filter: blur(16px) saturate(190%) brightness(1.14);
+  backdrop-filter: url(#liquid-refraction) blur(16px) saturate(190%) brightness(1.14);
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.18),
-    inset 0 -1px 1.5px rgba(255, 255, 255, 0.05),
-    0 14px 30px rgba(0, 0, 0, 0.4);
+    inset 0 1px 1px rgba(255, 255, 255, 0.2),
+    inset 0 -1px 1.5px rgba(255, 255, 255, 0.06),
+    inset 2px 0 6px rgba(255, 255, 255, 0.03),
+    inset -2px 0 6px rgba(255, 255, 255, 0.03),
+    0 16px 36px rgba(0, 0, 0, 0.38);
 }
 
 .liquid-pill::before {
@@ -187,10 +232,11 @@ body {
   border-radius: inherit;
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.26) 0%,
-    rgba(255, 255, 255, 0.06) 32%,
-    rgba(255, 255, 255, 0.03) 55%,
-    rgba(255, 255, 255, 0.18) 100%
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(255, 255, 255, 0.07) 30%,
+    rgba(255, 255, 255, 0.03) 54%,
+    rgba(255, 255, 255, 0.11) 80%,
+    rgba(255, 255, 255, 0.22) 100%
   );
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
@@ -198,6 +244,79 @@ body {
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
+}
+
+.liquid-pill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(100% 70% at 15% 0%, rgba(255, 255, 255, 0.08) 0%, transparent 55%),
+    radial-gradient(80% 60% at 88% 100%, rgba(190, 235, 255, 0.04) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+/* Scoped Cinema overrides — Hospitals & ER Portal 1:1 (scale=5, darker smoked crystal) */
+.stitch-cinema {
+  --silver: #b5c1bd;
+  --amber-soft: #d9a13b;
+  --radius-card: 1.5rem;
+  --radius-inner: 0.875rem;
+}
+
+.stitch-cinema .liquid-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(16, 22, 20, 0.44) 48%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  -webkit-backdrop-filter: blur(20px) saturate(185%) brightness(1.08);
+  backdrop-filter: url(#liquid-refraction-soft) blur(20px) saturate(185%) brightness(1.08);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.18),
+    inset 0 -1px 1.5px rgba(255, 255, 255, 0.06),
+    0 20px 44px rgba(0, 0, 0, 0.44);
+}
+
+.stitch-cinema.stitch-er .liquid-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(16, 22, 20, 0.46) 48%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+}
+
+.stitch-cinema .liquid-glass::after,
+.stitch-cinema .liquid-pill::after {
+  content: none;
+}
+
+.stitch-cinema .liquid-pill {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(16, 22, 20, 0.44) 48%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  -webkit-backdrop-filter: blur(18px) saturate(180%) brightness(1.1);
+  backdrop-filter: url(#liquid-refraction-soft) blur(18px) saturate(180%) brightness(1.1);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.18),
+    inset 0 -1px 1.5px rgba(255, 255, 255, 0.06),
+    0 14px 32px rgba(0, 0, 0, 0.38);
+}
+
+.stitch-cinema.stitch-er .liquid-pill {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(16, 22, 20, 0.46) 48%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+}
 }
 
 /* Raised inner glass bubble for active nav tab */
@@ -208,23 +327,22 @@ body {
     rgba(255, 255, 255, 0.09) 100%
   );
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.26),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
-    0 4px 12px rgba(0, 0, 0, 0.24);
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 2px 8px rgba(0, 0, 0, 0.24);
 }
 
-/* Luminous frosted-white / soft-emerald primary CTA */
+/* Luminous alabaster-mint primary CTA */
 .liquid-cta {
   background: linear-gradient(
     135deg,
-    rgba(241, 243, 242, 0.96),
-    rgba(208, 242, 227, 0.92)
+    rgba(245, 247, 247, 0.94),
+    rgba(218, 244, 232, 0.9)
   );
-  color: var(--surface);
+  color: #060908;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.8),
-    0 10px 26px rgba(47, 209, 140, 0.18);
-  transition: transform 120ms var(--ease-state), filter 120ms var(--ease-state);
+    0 10px 26px rgba(48, 213, 144, 0.2);
+  transition: transform 0.15s ease, filter 0.15s ease;
 }
 
 .liquid-cta:hover {
@@ -236,7 +354,263 @@ body {
   transform: translateY(0);
 }
 
-/* Solid matte inner cards (never double-blurred) */
+/* Progressive edge blurs */
+.edge-blur-top {
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    rgba(0, 0, 0, 0.5) 55%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    rgba(0, 0, 0, 0.5) 55%,
+    transparent 100%
+  );
+}
+
+.edge-blur-bottom {
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  -webkit-mask-image: linear-gradient(
+    to top,
+    black 0%,
+    rgba(0, 0, 0, 0.5) 55%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to top,
+    black 0%,
+    rgba(0, 0, 0, 0.5) 55%,
+    transparent 100%
+  );
+}
+
+.edge-blur-left {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.55) 0%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.55) 0%,
+    transparent 100%
+  );
+}
+
+.stitch-cinema .edge-blur-top {
+  background: linear-gradient(
+    to bottom,
+    rgba(6, 9, 8, 0.68) 0%,
+    rgba(6, 9, 8, 0.24) 55%,
+    transparent 100%
+  );
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.65) 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.65) 55%, transparent 100%);
+}
+
+.stitch-cinema .edge-blur-bottom {
+  background: linear-gradient(
+    to top,
+    rgba(6, 9, 8, 0.88) 0%,
+    rgba(6, 9, 8, 0.54) 52%,
+    transparent 100%
+  );
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+  -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.82) 48%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.82) 48%, transparent 100%);
+}
+
+.stitch-cinema.stitch-er .edge-blur-top {
+  background: linear-gradient(
+    to bottom,
+    rgba(6, 9, 8, 0.7) 0%,
+    rgba(6, 9, 8, 0.26) 55%,
+    transparent 100%
+  );
+}
+
+.stitch-cinema.stitch-er .edge-blur-bottom {
+  background: linear-gradient(
+    to top,
+    rgba(6, 9, 8, 0.9) 0%,
+    rgba(6, 9, 8, 0.56) 52%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.84) 48%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 0%, rgba(0, 0, 0, 0.84) 48%, transparent 100%);
+}
+
+/* Radial Atmospheric Vignette */
+.cinema-vignette {
+  background:
+    radial-gradient(
+      ellipse 72% 68% at 56% 48%,
+      rgba(6, 9, 8, 0) 45%,
+      rgba(6, 9, 8, 0.52) 86%,
+      rgba(6, 9, 8, 0.84) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(6, 9, 8, 0.48) 0%,
+      rgba(6, 9, 8, 0) 14%,
+      rgba(6, 9, 8, 0) 84%,
+      rgba(6, 9, 8, 0.58) 100%
+    );
+}
+
+.stitch-cinema .cinema-vignette {
+  background:
+    radial-gradient(
+      ellipse 72% 68% at 50% 42%,
+      rgba(6, 9, 8, 0.06) 35%,
+      rgba(6, 9, 8, 0.56) 82%,
+      rgba(6, 9, 8, 0.92) 100%
+    );
+}
+
+.stitch-cinema.stitch-er .cinema-vignette {
+  background:
+    radial-gradient(
+      ellipse 72% 68% at 50% 42%,
+      rgba(6, 9, 8, 0.08) 34%,
+      rgba(6, 9, 8, 0.58) 82%,
+      rgba(6, 9, 8, 0.94) 100%
+    );
+}
+
+/* Cinema Hero Photo & Title Transitions */
+.hero-backdrop-img {
+  filter: brightness(0.74) contrast(1.08) saturate(0.74);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stitch-cinema.stitch-er .hero-backdrop-img {
+  filter: brightness(0.68) contrast(1.1) saturate(0.62);
+}
+
+.hero-backdrop-img.is-transitioning {
+  opacity: 0.32;
+  transform: scale(1.045);
+}
+
+.hero-title-wrap {
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-title-wrap.is-entering {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* Map stage */
+.map-stage {
+  background: #060908;
+}
+
+.maplibregl-marker {
+  z-index: 12;
+}
+
+.maplibregl-canvas {
+  outline: none;
+}
+
+/* ECG well & animation */
+.ecg-well {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+
+@keyframes ecgScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ecg-trace {
+  animation: ecgScroll 3.2s linear infinite;
+}
+
+@keyframes routeFlow {
+  to {
+    stroke-dashoffset: -44;
+  }
+}
+
+.route-flow {
+  stroke-dasharray: 10 12;
+  animation: routeFlow 1.7s linear infinite;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+.pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulseRing 2.6s cubic-bezier(0.2, 0, 0, 1) infinite;
+}
+
+@keyframes markerPulse {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.8;
+  }
+  75% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.marker-pulse {
+  animation: markerPulse 2.4s cubic-bezier(0.2, 0, 0, 1) infinite;
+}
+
+@keyframes wavePulse {
+  0%,
+  100% {
+    transform: scaleY(0.55);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.wave-bar {
+  transform-origin: center;
+  animation: wavePulse 1.2s ease-in-out infinite;
+}
+
+/* Utilities kept for TrackEtaPage */
 .matte-card {
   background-color: var(--surface-container);
   border: 1px solid rgba(241, 243, 242, 0.07);
@@ -244,19 +618,8 @@ body {
 
 .emerald-lock-card {
   background-color: var(--surface-container);
-  border: 1px solid rgba(47, 209, 140, 0.36);
-  box-shadow: inset 0 1px 0 rgba(47, 209, 140, 0.1);
-}
-
-.crimson-wash {
-  background-color: rgba(220, 76, 76, 0.09);
-  border: 1px solid rgba(220, 76, 76, 0.3);
-}
-
-.dot-grid-well {
-  background-color: #0b100f;
-  background-image: radial-gradient(rgba(142, 155, 151, 0.18) 1px, transparent 1px);
-  background-size: 10px 10px;
+  border: 1px solid rgba(48, 213, 144, 0.36);
+  box-shadow: inset 0 1px 0 rgba(48, 213, 144, 0.1);
 }
 
 .spatial-grid-stage {
@@ -272,23 +635,25 @@ body {
   background-size: 48px 48px;
 }
 
-.cinema-vignette {
-  background: radial-gradient(
-    ellipse 72% 68% at 50% 44%,
-    rgba(9, 12, 11, 0.06) 36%,
-    rgba(9, 12, 11, 0.54) 82%,
-    rgba(9, 12, 11, 0.9) 100%
-  );
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 .thin-scroll::-webkit-scrollbar {
   width: 3px;
 }
+
 .thin-scroll::-webkit-scrollbar-track {
   background: transparent;
 }
+
 .thin-scroll::-webkit-scrollbar-thumb {
-  background: rgba(142, 155, 151, 0.25);
+  background: rgba(178, 190, 186, 0.25);
   border-radius: 9999px;
 }
 
@@ -298,8 +663,8 @@ body {
   top: -100%;
   z-index: 60;
   padding: 0.75rem 1rem;
-  background-color: var(--surgical-emerald);
-  color: var(--surface);
+  background-color: var(--emerald);
+  color: var(--obsidian);
   font-weight: 600;
   border-radius: var(--radius-sm);
 }

@@ -11,21 +11,22 @@ Define these tokens once at `:root`. Never scatter one-off hex colors across com
 ```css
 :root {
   /* Surfaces */
+  --obsidian: #060908;
   --surface: #090C0B;
   --surface-container: #121816;
   --surface-elevated: #18201D;
 
   /* Foreground & Structure */
-  --on-surface: #F1F3F2;
-  --muted-mineral: #8E9B97;
+  --on-surface: #F5F7F7;
+  --muted-mineral: #B2BEBA;
   --recessed-slate: #57635F;
   --outline: #252E2B;
 
   /* Semantic Accents */
-  --surgical-emerald: #2FD18C; /* Confirmed, clear corridor, ready bay */
-  --signal-vermilion: #E86F3A; /* Active alert, primary urgent action */
-  --tactical-ochre: #D9A13B;   /* Degraded signal, soft-lock expiring, flood caution */
-  --arterial-crimson: #DC4C4C; /* Critical acuity, blocked road, lock conflict */
+  --surgical-emerald: #30D590; /* Confirmed, clear corridor, ready bay */
+  --signal-vermilion: #EC723B; /* Active alert, primary urgent action */
+  --tactical-ochre: #E0A84B;   /* Degraded signal, soft-lock expiring, flood caution */
+  --arterial-crimson: #E54D4D; /* Critical acuity, blocked road, lock conflict */
 }
 ```
 
@@ -37,19 +38,21 @@ Usage constraints:
 
 ## 2. Typography
 
-- **UI and Display:** `Manrope` (weights 400, 500, 600, 700) for labels, headings, hospital names, and clinical instructions.
-- **Numeric and Telemetry:** `JetBrains Mono` (weights 400, 500, 600) with `font-variant-numeric: tabular-nums` for ETA countdowns, bed counts, coordinates, soft-lock TTL timers, and vitals bands.
+- **Display:** `Barlow Condensed` (weights 700, 800) for large architectural headers in hospital and ER views.
+- **UI and Body:** `Manrope` (weights 300, 400, 500, 600) for labels, headings, hospital names, and clinical instructions.
+- **Numeric and Telemetry:** `JetBrains Mono` (weights 400, 500) with `font-variant-numeric: tabular-nums` for ETA countdowns, bed counts, coordinates, soft-lock TTL timers, and vitals bands.
 
 Tabular numerals prevent horizontal jitter while countdowns tick inside moving vehicles.
 
-## 3. Minimal Split-Screen Landing (`/`)
+Optical glass panels and pills use the shared SVG `#liquid-refraction` filter mounted in `apps/web/index.html` with `.liquid-glass`, `.liquid-pill`, and `.edge-blur-*` utilities in `apps/web/src/index.css`.
 
-The entry route (`/`) avoids marketing clutter and splits cleanly into two honest entry paths:
+## 3. Direct Entry Route (`/`)
 
-- **Left panel (Live Sandbox):** Launches an isolated interactive simulation preloaded with verified Mumbai City Pack geography and synthetic incident scenarios. Primary action label: **`Explore Live Simulation`**. A persistent badge notes that live bed availability and ambulance tracks are simulated.
-- **Right panel (Operational Platform):** Routes authenticated hospital, dispatch, and ambulance personnel into live operations. Primary action label: **`Sign In to Operations`**.
+The entry route (`/`) renders `LiveRoutePage` directly inside `AppShell`, while keeping `/route`, `/hospitals`, `/er`, and `/track/:token` active. `LandingPage.tsx` remains in `apps/web/src/pages/` as a deferred backlog option tracked in [`docs/ops-and-roadmap.md`](ops-and-roadmap.md).
 
-Keep the landing page single-viewport on desktop without stacked feature mosaics, fake metrics, or fabricated testimonials. On narrow viewports, stack the two panels vertically with generous padding and 44x44px minimum button heights.
+Static Stitch hospital and ER bay imagery lives under `apps/web/public/stitch/` with `manifest.json` as the single mapping table. Newly added hospitals fall back through `apps/web/src/lib/hospital-images.ts` (local manifest -> cached Wikipedia `pageimages` API -> fallback image) and can be prefetched with `scripts/fetch-hospital-images.mjs`.
+
+MapLibre imagery defaults to keyless ArcGIS `World_Imagery` + `Reference/World_Transportation`. Setting the optional `VITE_ARCGIS_API_KEY` environment variable switches `World_Imagery` to `ibasemaps-api.arcgis.com`.
 
 ## 4. Milestone M1 Stitch Reference Pointer
 
@@ -89,3 +92,15 @@ Every shipped screen must pass these checks before PR approval:
 - **Data states:** Ship explicit empty, loading, error, degraded, and offline states for every data view.
 - **Mobile reflow:** Zero horizontal overflow at 320px width and 200% zoom.
 - **Honest metrics:** Never display invented response times, hospital counts, uptime claims, or testimonials. Label simulation numbers clearly.
+
+## 7. Removed & Deferred Pre-Stitch Controls (Backlog Suggestions)
+
+To achieve 1:1 visual fidelity with the three exported Stitch screens (`node_2602167719618004936`, `node_881967842526167193`, `node_599301344448250759`), the following pre-Stitch controls were removed from active routes and are preserved here as backlog options:
+
+- **Shared `AppShell` padded frame & `StitchTopBar`:** Removed outer `p-3 sm:p-4 lg:p-5` wrapper so each screen owns the full `100vw x 100dvh` canvas with its own Stitch header bar and floating dock.
+- **Top-bar `Sign In` button & `AuthModal` role switcher:** Not present in Stitch reference headers; reintroduce behind a dedicated ops auth flow when backend RBAC routes ship.
+- **Top-bar traffic level cycler (`normal` / `congested` / `severe`):** Replaced by Stitch's `Mumbai · Heavy Rain · Avoiding Floods` conditions popover (`Flood Detour Polygons` and `Simulate Tunnel Signal Loss` toggles).
+- **Persistent `Offline tunnel queue active` banner chip:** Scoped inside the Live Route Card A banner when tunnel simulation is toggled on instead of permanently occupying top chrome.
+- **Separate `Reset bearing` map button:** Stitch Live Route uses the compact `2D/3D` top-right toggle plus `Layers`, `Zoom in`, `Zoom out`, and `Recenter` pills.
+- **Verbose multi-row hospital filter bar & comparison table on `/hospitals`:** Replaced by Stitch's sleek top-center search + specialty dropdown capsule, monumental hero, 3-card lower glass trio, and bottom numbered hospital switcher dock.
+- **Old `LiveRoutePage` / `HospitalsPage` / `ErPortalPage` legacy sub-components:** Kept untouched in `apps/web/src/components/` for now to avoid broad unrelated deletions; prune after PR #29 merges and live API wiring lands.

@@ -48,9 +48,18 @@ Worktree hygiene rules:
 | MCP Server | When to Use | Guardrails |
 | --- | --- | --- |
 | **Context7** | Before writing or reviewing code against fast-moving libraries, frameworks, or SDKs | Prefer Context7 over memory for API signatures and defaults |
+| **Exa** | Current web research, external REST API verification, and provider docs outside Context7 | Verify claims against primary source URLs |
+| **Playwright** | Browser/UI verification of rendered routes, visual parity, interactions, and responsive layouts | Run against local Vite dev/preview server and capture evidence before closing UI PRs |
 | **GitHub** | Issues, milestones, labels, PR creation, review comments, and status checks | Read existing PR templates first; never add AI trailers |
 | **Stitch** | Reading reference screens during Milestone M1 UI builds | Cross-check project `12682688452510701458` against `docs/design.md` tokens |
 | **Orca CLI** | Worktree management, terminal control, and multi-agent coordination | Ask owner permission before spawning unapproved workers or models |
+
+### Deferred UI / Backlog Suggestions
+
+- **Split-screen `LandingPage` (`apps/web/src/pages/LandingPage.tsx`):** Route `/` now lands directly on `LiveRoutePage` for immediate Stitch parity across `/`, `/route`, `/hospitals`, and `/er`. Reintroducing an optional marketing/onboarding entry route (for example `/welcome` or a role-switcher gate) is deferred to a future backlog item.
+- **Remaining Mumbai hospital photography:** Six hospitals and three ER bay slots ship locally under `apps/web/public/stitch/`. Use `bun scripts/fetch-hospital-images.mjs --write` or the client-side `resolveHospitalImage` fallback to populate the remaining 18 Mumbai City Pack facilities in a follow-up pass.
+- **ArcGIS token-backed imagery:** Optional `VITE_ARCGIS_API_KEY` support is wired in `apps/web/src/components/route/MumbaiMapCanvas.tsx` (defaulting to keyless tiles); provision a scoped production key only if tile rate limits require it.
+- **Full per-page Stitch rebuilds:** Live Route, Hospitals, and ER Portal 1:1 layout rebuilds ship in parallel follow-up PRs after this base PR merges.
 
 ## 5. Approved OmniRoute Model Permission Matrix
 

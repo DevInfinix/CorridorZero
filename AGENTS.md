@@ -16,9 +16,11 @@ CorridorZero is commercial emergency healthcare infrastructure for time-critical
 3. **Protect `/assets/`:** Never read, inspect, move, modify, or commit anything under `/assets/`. It stays local and gitignored.
 4. **Living docs invariant:** Any PR that changes architecture, API contracts, database schema, environment variables, UI tokens, or workflows must update the relevant file in `docs/` and `.env.example` in the same PR. Do not scatter extra markdown files outside root (`AGENTS.md`, `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `CHANGELOG.md`) and the three files in `docs/`.
 5. **Context7 MCP first:** Before integrating or changing code against fast-moving libraries, frameworks, or cloud SDKs, look up current API documentation through Context7 MCP.
-6. **Stitch M1 reference pointer:** Before building or modifying Milestone M1 portal screens, consult the reference project and screen names recorded in [`docs/design.md`](docs/design.md).
-7. **Orca worktree isolation:** Run every issue on its own branch inside an isolated Orca worktree branched from `main`. Never commit directly to `main`, and never merge a PR unless the owner asks.
-8. **Data provenance:** Never pass off simulated or static fixtures as live hospital, traffic, or weather data. Label simulation mode and static City Pack records openly.
+6. **Exa MCP for web research:** Use Exa MCP for current web research, external API verification, and provider documentation not covered by Context7.
+7. **Playwright MCP for UI verification:** Use Playwright MCP for browser/UI verification of rendered routes, visual parity, interactions, and responsive layouts against a running Vite dev or preview server.
+8. **Stitch M1 reference pointer:** Before building or modifying Milestone M1 portal screens, consult the reference project and screen names recorded in [`docs/design.md`](docs/design.md).
+9. **Orca worktree isolation:** Run every issue on its own branch inside an isolated Orca worktree branched from `main`. Never commit directly to `main`, and never merge a PR unless the owner asks.
+10. **Data provenance:** Never pass off simulated or static fixtures as live hospital, traffic, or weather data. Label simulation mode and static City Pack records openly.
 
 ## OmniRoute Model-Selection Permission Gate
 
