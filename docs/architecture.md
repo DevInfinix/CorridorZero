@@ -60,6 +60,8 @@ flowchart LR
 ```
 
 - **Zone 1 (Client PWA):** React/TypeScript frontend deployed on Cloudflare Pages (`corridorzero.thesamstudios.in`). Serves the split-screen landing page, Ambulance Live Route portal, Hospitals view, and Receiving ER Portal. Persists unsent telemetry and lock retries in IndexedDB through a 4-state offline queue FSM.
+
+The M1 web build uses Stitch `Basalt & Signal` styling and MapLibre GL v6 native GeoJSON layers, without deck.gl. `skills/verify-corridorzero/SKILL.md` records the frontend verification flow; Pages serves `apps/web/dist` with SPA fallback and basic response headers from `apps/web/public/`.
 - **Zone 2 (API & Routing Engine):** Python FastAPI service deployed on Render (`api.corridorzero.thesamstudios.in`). Handles role-based access, PII scrubbing, TTDC ranking, transactional ICU bed locks, Server-Sent Events (SSE) fan-out, and quota-guarded external calls.
 - **Zone 3 (Neon PostgreSQL + PostGIS):** Single authoritative store for hospital locations, specialty capabilities, ICU bed state, monsoon flood hazard polygons, active transfers, soft-lock leases, and append-only audit logs. No Docker container is required locally; developers use isolated Neon database branches.
 - **Zone 4 (External Providers & Edge Telemetry):** TomTom, OpenRouteService, Valhalla, Open-Meteo, and Gemini sit strictly behind Zone 2's cache and quota guard. Future ambulance ESP32-S3 telemetry units send signed GPS and siren-status packets over HTTPS.

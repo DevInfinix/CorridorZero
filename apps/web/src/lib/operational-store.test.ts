@@ -91,6 +91,15 @@ describe("Operational Zustand store (Mumbai simulation adapter)", () => {
 
     store.getState().setFloodsActive(true);
     const withFloods = store.getState().hospitals;
+    expect(
+      withFloods.some(
+        (hospital) =>
+          hospital.readiness.rank !==
+          beforeFloods.find(
+            (item) => item.staticData.id === hospital.staticData.id,
+          )?.readiness.rank,
+      ),
+    ).toBe(true);
     const sionAfter = withFloods.find((h) => h.staticData.id === "ltmg-sion");
     expect(sionAfter?.readiness.ttdc.t_flood_penalty_seconds).toBeGreaterThan(
       0,
@@ -194,6 +203,53 @@ describe("Operational Zustand store (Mumbai simulation adapter)", () => {
     const released = store.getState().releaseBed(held.data.bed_id);
     expect(released.ok).toBe(true);
     expect(released.data?.state).toBe("RELEASED");
+  });
+
+  it("falls back to a ready Rank #2 after simulated ICU contention and syncs redirect state", () => {
+    const { store } = makeDeterministicStore();
+    const initialHospital = store.getState().selectedHospitalId;
+    const alert = store.getState().preAlerts[0];
+    expect(alert).toBeDefined();
+    if (!alert) {
+      return;
+    }
+    const token = store.getState().createTrackToken(alert.alertId);
+    expect(token.ok).toBe(true);
+    if (!token.data) {
+      return;
+    }
+
+    store.getState().setFloodsActive(true);
+    expect(
+      store
+        .getState()
+        .hospitals.some(
+          (hospital) => hospital.readiness.ttdc.t_flood_penalty_seconds > 0,
+        ),
+    ).toBe(true);
+    store.getState().setTrafficLevel("severe");
+    store.getState().setOfflineQueued(true);
+    const redirected = store.getState().simulateIcuContention();
+
+    expect(redirected.ok).toBe(true);
+    if (!redirected.data) {
+      return;
+    }
+    const next = store.getState();
+    expect(next.selectedHospitalId).toBe(redirected.data.hospital_id);
+    expect(next.selectedHospitalId).not.toBe(initialHospital);
+    expect(
+      next.preAlerts.find((item) => item.alertId === alert.alertId)?.hospitalId,
+    ).toBe(next.selectedHospitalId);
+    expect(
+      next.resolveTrackToken(token.data.token)?.destinationHospitalId,
+    ).toBe(next.selectedHospitalId);
+    expect(
+      next.bedLockEvents.some((event) =>
+        event.reason.includes("Simulation: assigned ICU full"),
+      ),
+    ).toBe(true);
+    expect(next.queuedActionCount).toBeGreaterThan(0);
   });
 
   it("synchronizes pre-alerts, bay checklists, and blocks PII in summaries and triage commands", () => {
