@@ -15,12 +15,14 @@ Thank you for helping build CorridorZero. Read [`AGENTS.md`](AGENTS.md) and the 
 
 ## Commit Messages
 
-Use Conventional Commits with an imperative subject line under 72 characters:
+Use Conventional Commits with enforced types (`feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `ci`, `build`, `perf`), area scopes, and an imperative subject line under 72 characters:
 
 ```text
 docs(specs): add architecture and design system guides
-api(locks): enforce row-level lock on ICU bed reservation
-web(route): surface offline tunnel queue banner
+feat(api): enforce row-level lock on ICU bed reservation
+feat(web): surface offline tunnel queue banner
+chore(infra): configure staging environment health checks
+feat(contracts): add shared transfer schema definitions
 ```
 
 Rules:
