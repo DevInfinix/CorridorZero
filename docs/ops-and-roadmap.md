@@ -54,14 +54,28 @@ Worktree hygiene rules:
 
 ## 5. Approved OmniRoute Model Permission Matrix
 
-The table below records owner-approved model assignments for the current Milestone M0 wave. **Any future unapproved wave, new worker spawn, or model swap requires asking the owner first** using the OmniRoute Model-Selection Permission Gate in [`AGENTS.md`](../AGENTS.md).
+The table below records owner-approved model assignments across Milestone M0 and Milestone M1. **Any future unapproved wave (including Milestone M2 worktrees), new worker spawn, or model swap requires asking the owner first** using the OmniRoute Model-Selection Permission Gate in [`AGENTS.md`](../AGENTS.md).
+
+### Milestone M0 (Completed Foundation)
 
 | Worktree | Issue | Branch | Approved Model | Notes |
 | --- | --- | --- | --- | --- |
 | Worktree 1 (`wt1-docs-specs`) | `#1` | `docs/1-architecture-and-agent-specs` | `omniroute/agy/gemini-helium-high` | Docs, agent specs, cross-links, humanized README |
 | Worktree 2 | `#2` | `infra/2-monorepo-tooling-and-hooks` | `omniroute/chatgpt/gpt-6-luna-medium` | Owner override from `high` to `medium`; switched from OpenRouter after credit limit |
-| Worktree 3 | `#3` | `infra/3-*` (pending creation) | `omniroute/agy/gemini-helium-medium` | GitHub Actions CI, Dependabot, issue/PR templates |
-| Worktree 4 | `#4` | `contracts/4-*` (pending creation) | `omniroute/agy/gemini-helium-high` | Live web/browser verification for accurate Mumbai City Pack data; zero dummy data |
+| Worktree 3 | `#3` | `infra/3-github-actions-and-templates` | `omniroute/agy/gemini-helium-medium` | GitHub Actions CI, Dependabot, issue/PR templates |
+| Worktree 4 | `#4` | `contracts/4-mumbai-city-pack-and-schemas` | `omniroute/agy/gemini-helium-high` | Live web verification for accurate Mumbai City Pack data |
+
+### Milestone M1 (UI-First Portals & Interactive Sandbox)
+
+| Worktree | Issue | Branch | Approved Agent / Model | Notes |
+| --- | --- | --- | --- | --- |
+| `wt12-landing-shell` | `#12` | `web/12-landing-and-shell` | Orca built-in Antigravity | Owner updated from `omniroute/agy/gemini-helium-high` |
+| Pending M1 worktree | `#13` | `web/13-live-route-portal` | Orca built-in Antigravity | Owner updated from `omniroute/agy/gemini-helium-high` |
+| Pending M1 worktree | `#14` | `web/14-hospitals-portal` | Orca built-in Antigravity | Owner updated from `omniroute/agy/gemini-helium-medium` |
+| Pending M1 worktree | `#15` | `web/15-er-portal` | Orca built-in Antigravity | Owner updated from `omniroute/agy/gemini-helium-medium` |
+| Pending M1 worktree | `#16` | `web/16-sandbox-and-deploy` | `omniroute/chatgpt/gpt-6-luna-medium` | Interactive sandbox polish and Cloudflare Pages deployment |
+
+Milestone M2 (`#17` through `#21`) worktrees remain gated on explicit owner approval.
 
 ## 6. Deployment Topology Summary
 
