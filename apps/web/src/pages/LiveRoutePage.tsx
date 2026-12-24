@@ -1,386 +1,235 @@
-import {
-  ArrowLeftRight,
-  Clock,
-  CloudRain,
-  LockKeyhole,
-  Send,
-  ShieldAlert,
-  WifiOff,
-} from "lucide-react";
-import { useEffect, useState } from "react";
-import type { FormEvent } from "react";
+import { ArrowUpRight, Navigation } from "lucide-react";
+import { useState } from "react";
 import { Link } from "react-router";
-import { ShellHeader } from "../components/PlaceholderNotice";
-import { StatusBadge } from "../components/StatusBadge";
-import {
-  formatCoordinates,
-  formatCountdownMs,
-  formatMinutes,
-} from "../lib/format";
+import { formatMinutes, formatMinutesSeconds } from "../lib/format";
 import { useOperationalStore } from "../lib/operational-store";
 
 export function LiveRoutePage() {
   const hospitals = useOperationalStore((s) => s.hospitals);
   const selectedHospitalId = useOperationalStore((s) => s.selectedHospitalId);
   const activeIncident = useOperationalStore((s) => s.activeIncident);
-  const bedLocks = useOperationalStore((s) => s.bedLocks);
   const environment = useOperationalStore((s) => s.environment);
-  const voiceTriage = useOperationalStore((s) => s.voiceTriage);
-  const redirectBed = useOperationalStore((s) => s.redirectBed);
-  const holdBed = useOperationalStore((s) => s.holdBed);
+  const bedLocks = useOperationalStore((s) => s.bedLocks);
   const selectHospital = useOperationalStore((s) => s.selectHospital);
-  const submitVoiceTriage = useOperationalStore((s) => s.submitVoiceTriage);
-  const setFloodsActive = useOperationalStore((s) => s.setFloodsActive);
-  const sendPreAlert = useOperationalStore((s) => s.sendPreAlert);
-
-  const [nowMs, setNowMs] = useState(() => Date.now());
-  const [commandInput, setCommandInput] = useState("");
+  const holdBed = useOperationalStore((s) => s.holdBed);
+  const releaseBed = useOperationalStore((s) => s.releaseBed);
   const [feedback, setFeedback] = useState<string | null>(null);
 
-  useEffect(() => {
-    const id = window.setInterval(() => setNowMs(Date.now()), 1000);
-    return () => window.clearInterval(id);
-  }, []);
-
-  const selectedHospital =
+  const selected =
     hospitals.find((h) => h.staticData.id === selectedHospitalId) ??
     hospitals[0];
-  const alternateHospital =
-    hospitals.find(
-      (h) => h.staticData.id !== selectedHospitalId && h.readiness.eligible,
-    ) ?? hospitals.find((h) => h.staticData.id !== selectedHospitalId);
+  const backups = hospitals
+    .filter((h) => h.staticData.id !== selected?.staticData.id)
+    .slice(0, 2);
 
-  const activeLock = bedLocks.find(
-    (l) =>
-      l.hospital_id === selectedHospitalId &&
-      (l.state === "SOFT_LOCKED" || l.state === "CONFIRMED"),
-  );
+  const activeLock = selected
+    ? bedLocks.find(
+        (l) =>
+          l.hospital_id === selected.staticData.id &&
+          (l.state === "SOFT_LOCKED" || l.state === "CONFIRMED"),
+      )
+    : undefined;
 
-  const remainingMs =
-    activeLock?.lock_expires_at !== null &&
-    activeLock?.lock_expires_at !== undefined
-      ? Math.max(0, Date.parse(activeLock.lock_expires_at) - nowMs)
-      : 0;
-
-  const handleOverride = () => {
-    if (!alternateHospital) {
+  function handleLockToggle() {
+    if (!selected) {
       return;
     }
     if (activeLock) {
-      const result = redirectBed(
-        activeLock.bed_id,
-        alternateHospital.staticData.id,
-        "1-tap override from Live Route shell",
-      );
+      const res = releaseBed(activeLock.bed_id, "Released from Live Route");
       setFeedback(
-        result.ok
-          ? `Redirected soft-lock to ${alternateHospital.staticData.short_name}.`
-          : (result.error ?? "Override failed."),
+        res.ok
+          ? `Released lock on ${selected.staticData.short_name}.`
+          : (res.error ?? "Unable to release lock."),
       );
       return;
     }
-    const result = selectHospital(alternateHospital.staticData.id);
+    const res = holdBed(selected.staticData.id);
     setFeedback(
-      result.ok
-        ? `Switched destination to ${alternateHospital.staticData.short_name}.`
-        : (result.error ?? "Switch failed."),
+      res.ok
+        ? `Simulated ICU soft-lock held at ${selected.staticData.short_name}.`
+        : (res.error ?? "Unable to hold bed."),
     );
-  };
+  }
 
-  const handleHoldCurrent = () => {
-    if (!selectedHospital) {
-      return;
-    }
-    const result = holdBed(selectedHospital.staticData.id);
-    setFeedback(
-      result.ok
-        ? `15-minute soft-lock placed at ${selectedHospital.staticData.short_name}.`
-        : (result.error ?? "Could not lock bed."),
+  if (!selected) {
+    return (
+      <div className="liquid-glass my-auto self-center rounded-3xl p-6 text-center text-[13px] text-muted-mineral">
+        No City Pack hospitals loaded.
+      </div>
     );
-  };
+  }
 
-  const handleCommandSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const result = submitVoiceTriage(commandInput, "text");
-    if (!result.ok || !result.data) {
-      setFeedback(result.error ?? "Command could not be parsed.");
-      return;
-    }
-    if (result.data.intent === "ACTIVATE_FLOODS") {
-      setFloodsActive(true);
-    } else if (result.data.intent === "CLEAR_FLOODS") {
-      setFloodsActive(false);
-    } else if (
-      result.data.intent === "OVERRIDE_HOSPITAL" &&
-      result.data.targetHospitalId
-    ) {
-      selectHospital(result.data.targetHospitalId);
-    } else if (
-      result.data.intent === "HOLD_BED" &&
-      result.data.targetHospitalId
-    ) {
-      holdBed(result.data.targetHospitalId);
-    } else if (result.data.intent === "SEND_PRE_ALERT") {
-      sendPreAlert({
-        hospitalId: result.data.targetHospitalId ?? selectedHospitalId,
-      });
-    }
-    setFeedback(result.data.summary);
-    setCommandInput("");
-  };
+  const etaSeconds = selected.readiness.ttdc.t_travel_seconds;
+  const ttdcSeconds = selected.readiness.ttdc.ttdc_total_seconds;
+  const freeBeds = selected.readiness.available_icu_beds ?? 0;
 
   return (
-    <div className="space-y-6">
-      <ShellHeader
-        milestoneLabel="Shell ready for Issue #13"
-        title="Live Route"
-        description="Full map routing, flood-polygon detours, and corridor breadcrumbs ship in Issue #13. This shell binds directly to the shared operational store so route, bed lock, and ER state stay synchronized."
-        actions={
-          <button
-            type="button"
-            onClick={handleOverride}
-            disabled={!alternateHospital}
-            className="cz-press inline-flex min-h-[44px] items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--outline)] bg-[var(--surface-elevated)] px-4 text-sm font-medium text-[var(--on-surface)] hover:border-[var(--signal-vermilion)] disabled:opacity-50"
-          >
-            <ArrowLeftRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>Choose another hospital</span>
-          </button>
-        }
-      />
-
-      {environment.offlineQueued && (
-        <div
-          role="status"
-          className="cz-surface-tint-ochre flex flex-wrap items-center gap-3 rounded-[var(--radius-md)] border px-4 py-3 text-sm text-[var(--on-surface)]"
+    <div className="relative flex min-h-0 flex-1 flex-col justify-between gap-3">
+      {/* Main Spatial Row: Left floating glass rail + unobstructed central map slot */}
+      <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 lg:grid-cols-[clamp(19rem,24vw,22.5rem)_minmax(0,1fr)]">
+        {/* Left Floating Glass Rail (clean-live-route.html geometry) */}
+        <aside
+          aria-label="Readiness matching rail"
+          className="flex flex-col gap-2.5"
         >
-          <WifiOff
-            className="h-4 w-4 shrink-0 text-[var(--tactical-ochre)]"
-            aria-hidden="true"
-          />
-          <span>
-            Offline tunnel queue active. State transitions remain queued locally
-            until connectivity resumes.
-          </span>
-        </div>
-      )}
-
-      {selectedHospital && (
-        <section className="grid gap-4 lg:grid-cols-3">
-          <div className="rounded-[var(--radius-lg)] border border-[var(--outline)] bg-[var(--surface-container)] p-5 lg:col-span-2">
-            <div className="flex flex-wrap items-start justify-between gap-3">
+          <section className="liquid-glass flex flex-col gap-3 rounded-3xl p-4">
+            <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
-                <p className="text-xs font-medium text-[var(--muted-mineral)]">
-                  Assigned receiving facility (Rank #
-                  {selectedHospital.readiness.rank})
-                </p>
-                <h2 className="mt-1 text-xl font-semibold text-[var(--on-surface)]">
-                  {selectedHospital.staticData.short_name}
-                </h2>
-                <p className="mt-1 text-sm text-[var(--muted-mineral)]">
-                  {selectedHospital.staticData.address}
+                <div className="flex items-center gap-2">
+                  <span
+                    className="h-2 w-2 shrink-0 rounded-full bg-signal-vermilion"
+                    aria-hidden="true"
+                  />
+                  <h1 className="truncate text-[14px] font-medium text-on-surface">
+                    {activeIncident.chiefComplaint}
+                  </h1>
+                </div>
+                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.09em] text-muted-mineral">
+                  {activeIncident.ambulanceUnitId} · {activeIncident.acuity} ·
+                  Simulation
                 </p>
               </div>
-              <StatusBadge
-                tone={
-                  selectedHospital.readiness.ttdc.t_flood_penalty_seconds > 0
-                    ? "ochre"
-                    : selectedHospital.readiness.data_provenance ===
-                        "SIMULATION"
-                      ? "ochre"
-                      : "emerald"
-                }
-                icon={
-                  selectedHospital.readiness.ttdc.t_flood_penalty_seconds >
-                  0 ? (
-                    <CloudRain className="h-3.5 w-3.5" />
-                  ) : (
-                    <ShieldAlert className="h-3.5 w-3.5" />
-                  )
-                }
+              <span className="rounded-full border border-surgical-emerald/35 bg-surgical-emerald/12 px-2 py-0.5 font-mono text-[10px] uppercase text-surgical-emerald whitespace-nowrap">
+                {environment.offlineQueued ? "Cached" : "Ready"}
+              </span>
+            </div>
+
+            {environment.floodsActive ? (
+              <div className="crimson-wash rounded-[10px] px-3 py-2 text-[12px] leading-snug text-on-surface">
+                <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-signal-vermilion block">
+                  Flood Detour Active
+                </span>
+                Routing around active monsoon polygons in Mumbai City Pack.
+              </div>
+            ) : null}
+
+            <div className="emerald-lock-card flex flex-col gap-2 rounded-[10px] p-3">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-muted-mineral">
+                    Selected Destination
+                  </span>
+                  <h2 className="truncate text-[16px] font-medium text-on-surface">
+                    {selected.staticData.short_name}
+                  </h2>
+                </div>
+                <span className="font-mono text-[10px] uppercase text-surgical-emerald whitespace-nowrap">
+                  {activeLock ? activeLock.state : `${freeBeds} ICU`}
+                </span>
+              </div>
+
+              <div className="flex items-baseline gap-2">
+                <span className="text-[32px] font-light leading-none tracking-tight text-on-surface tabular-nums">
+                  {formatMinutes(etaSeconds)}
+                </span>
+                <span className="font-mono text-[10px] uppercase text-muted-mineral tabular-nums">
+                  TTDC {formatMinutesSeconds(ttdcSeconds)}
+                </span>
+              </div>
+
+              <div className="flex flex-wrap gap-1.5 font-mono text-[10px] uppercase text-muted-mineral">
+                <span className="rounded-full bg-white/[0.06] px-2.5 py-0.5 text-on-surface">
+                  {freeBeds} ICU Sim
+                </span>
+                <span className="rounded-full bg-white/[0.06] px-2.5 py-0.5">
+                  Traffic: {environment.trafficLevel}
+                </span>
+              </div>
+            </div>
+
+            {feedback ? (
+              <p
+                role="status"
+                className="matte-card rounded-[10px] px-3 py-2 text-[11px] text-on-surface"
               >
-                {selectedHospital.readiness.data_provenance === "SIMULATION"
-                  ? `Sim (${selectedHospital.readiness.confidence_tier})`
-                  : selectedHospital.readiness.confidence_tier}
-              </StatusBadge>
-            </div>
-
-            <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <div className="rounded-[var(--radius-md)] border border-[var(--outline)] bg-[var(--surface)] p-3">
-                <dt className="text-xs text-[var(--muted-mineral)]">TTDC</dt>
-                <dd className="mt-1 font-mono text-lg font-semibold text-[var(--on-surface)] tabular-nums">
-                  {formatMinutes(
-                    selectedHospital.readiness.ttdc.ttdc_total_seconds,
-                  )}
-                </dd>
-              </div>
-              <div className="rounded-[var(--radius-md)] border border-[var(--outline)] bg-[var(--surface)] p-3">
-                <dt className="text-xs text-[var(--muted-mineral)]">Travel</dt>
-                <dd className="mt-1 font-mono text-lg font-semibold text-[var(--on-surface)] tabular-nums">
-                  {formatMinutes(
-                    selectedHospital.readiness.ttdc.t_travel_seconds,
-                  )}
-                </dd>
-              </div>
-              <div className="rounded-[var(--radius-md)] border border-[var(--outline)] bg-[var(--surface)] p-3">
-                <dt className="text-xs text-[var(--muted-mineral)]">
-                  Flood delay
-                </dt>
-                <dd className="mt-1 font-mono text-lg font-semibold text-[var(--on-surface)] tabular-nums">
-                  {formatMinutes(
-                    selectedHospital.readiness.ttdc.t_flood_penalty_seconds,
-                  )}
-                </dd>
-              </div>
-              <div className="rounded-[var(--radius-md)] border border-[var(--outline)] bg-[var(--surface)] p-3">
-                <dt className="text-xs text-[var(--muted-mineral)]">
-                  Sim beds free
-                </dt>
-                <dd className="mt-1 font-mono text-lg font-semibold text-[var(--on-surface)] tabular-nums">
-                  {selectedHospital.readiness.available_icu_beds ?? 0}
-                </dd>
-              </div>
-            </dl>
-
-            <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-[var(--outline)] pt-4">
-              <div className="font-mono text-xs text-[var(--muted-mineral)] tabular-nums">
-                {formatCoordinates(
-                  selectedHospital.staticData.location.coordinates[0],
-                  selectedHospital.staticData.location.coordinates[1],
-                )}
-              </div>
-              <span className="text-xs text-[var(--muted-mineral)]">
-                Unit{" "}
-                <span className="font-mono text-[var(--on-surface)]">
-                  {activeIncident.ambulanceUnitId}
-                </span>
-              </span>
-              <span className="text-xs text-[var(--muted-mineral)]">
-                Transfer{" "}
-                <span className="font-mono text-[var(--on-surface)]">
-                  {activeIncident.transferId}
-                </span>
-              </span>
-            </div>
-          </div>
-
-          <div className="flex flex-col justify-between gap-4 rounded-[var(--radius-lg)] border border-[var(--outline)] bg-[var(--surface-container)] p-5">
-            <div>
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-medium text-[var(--muted-mineral)]">
-                  ICU bed soft-lock
-                </span>
-                <StatusBadge
-                  tone={
-                    activeLock?.state === "CONFIRMED"
-                      ? "emerald"
-                      : activeLock?.state === "SOFT_LOCKED"
-                        ? "ochre"
-                        : "neutral"
-                  }
-                  icon={<LockKeyhole className="h-3.5 w-3.5" />}
-                >
-                  {activeLock ? activeLock.state : "Unlocked"}
-                </StatusBadge>
-              </div>
-
-              <div className="mt-3 flex items-baseline gap-2">
-                <Clock
-                  className="h-4 w-4 self-center text-[var(--muted-mineral)]"
-                  aria-hidden="true"
-                />
-                <span className="font-mono text-3xl font-semibold text-[var(--on-surface)] tabular-nums">
-                  {activeLock?.state === "CONFIRMED"
-                    ? "HELD"
-                    : activeLock?.state === "SOFT_LOCKED"
-                      ? formatCountdownMs(remainingMs)
-                      : "--:--"}
-                </span>
-              </div>
-              <p className="mt-1.5 text-xs text-[var(--muted-mineral)]">
-                {activeLock?.state === "CONFIRMED"
-                  ? "Confirmed by receiving ER coordinator."
-                  : activeLock?.state === "SOFT_LOCKED"
-                    ? "15-minute reservation expires automatically if unconfirmed."
-                    : "No active reservation on this facility."}
+                {feedback}
               </p>
-            </div>
+            ) : null}
 
             <div className="flex flex-col gap-2">
-              {!activeLock && (
-                <button
-                  type="button"
-                  onClick={handleHoldCurrent}
-                  className="cz-press inline-flex min-h-[44px] w-full items-center justify-center rounded-[var(--radius-sm)] bg-[var(--surgical-emerald)] px-4 text-sm font-semibold text-[var(--surface)]"
-                >
-                  Hold ICU bed (15 min)
-                </button>
-              )}
-              <Link
-                to="/hospitals"
-                className="cz-press inline-flex min-h-[44px] w-full items-center justify-center rounded-[var(--radius-sm)] border border-[var(--outline)] bg-[var(--surface)] px-4 text-sm font-medium text-[var(--on-surface)] hover:bg-[var(--surface-elevated)]"
+              <button
+                type="button"
+                onClick={handleLockToggle}
+                className="liquid-cta flex min-h-11 w-full items-center justify-center rounded-full px-4 text-[13px] font-semibold"
               >
-                Compare all {hospitals.length} hospitals
-              </Link>
+                {activeLock ? "Release ICU Lock" : "Hold ICU Bed"}
+              </button>
+
+              <div className="flex items-center justify-between gap-2">
+                <Link
+                  to="/hospitals"
+                  className="flex min-h-11 flex-1 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] px-3 text-[12px] font-medium text-muted-mineral transition-colors hover:bg-white/[0.09] hover:text-on-surface"
+                >
+                  Choose another hospital
+                </Link>
+                <Link
+                  to="/er"
+                  className="flex min-h-11 items-center justify-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-3 text-[12px] font-medium text-on-surface transition-colors hover:bg-white/[0.09] whitespace-nowrap"
+                >
+                  <span>ER View</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </div>
             </div>
+          </section>
+
+          {/* Compact Backup Hospital Pills */}
+          <div className="flex flex-col gap-2">
+            {backups.map((hospital) => (
+              <button
+                key={hospital.staticData.id}
+                type="button"
+                onClick={() => {
+                  selectHospital(hospital.staticData.id);
+                  setFeedback(
+                    `Switched active route to ${hospital.staticData.short_name}.`,
+                  );
+                }}
+                className="liquid-pill flex min-h-11 w-full items-center justify-between gap-2 rounded-full px-3.5 text-left transition-colors hover:bg-white/[0.08]"
+              >
+                <span className="truncate text-[12px] font-medium text-on-surface">
+                  {hospital.staticData.short_name}
+                </span>
+                <span className="shrink-0 font-mono text-[11px] text-muted-mineral tabular-nums">
+                  {formatMinutes(hospital.readiness.ttdc.t_travel_seconds)} ·{" "}
+                  {hospital.readiness.available_icu_beds ?? 0} ICU
+                </span>
+              </button>
+            ))}
+          </div>
+        </aside>
+
+        {/* Open Central Map Stage Slot (ready for #13 MapLibre GL 3D map) */}
+        <section
+          aria-label="Corridor map stage"
+          className="flex min-h-[260px] flex-col items-center justify-center rounded-3xl border border-dashed border-outline/80 p-6 text-center"
+        >
+          <div className="smoked-pill flex flex-col items-center gap-2 rounded-2xl px-5 py-4">
+            <Navigation
+              className="h-5 w-5 text-signal-vermilion"
+              aria-hidden="true"
+            />
+            <p className="text-[13px] font-medium text-on-surface">
+              3D Mumbai Corridor Canvas
+            </p>
+            <p className="max-w-xs font-mono text-[10px] uppercase tracking-[0.08em] text-muted-mineral">
+              Shell slot ready for MapLibre GL layer (#13) ·{" "}
+              {activeIncident.originLabel} → {selected.staticData.short_name}
+            </p>
           </div>
         </section>
-      )}
+      </div>
 
-      <section className="rounded-[var(--radius-lg)] border border-[var(--outline)] bg-[var(--surface-container)] p-5">
-        <h2 className="text-sm font-semibold text-[var(--on-surface)]">
-          Quick triage command (text fallback)
-        </h2>
-        <p className="mt-1 text-xs leading-relaxed text-[var(--muted-mineral)]">
-          Try{" "}
-          <code className="rounded bg-[var(--surface-elevated)] px-1.5 py-0.5 font-mono text-[var(--on-surface)]">
-            activate floods
-          </code>
-          ,{" "}
-          <code className="rounded bg-[var(--surface-elevated)] px-1.5 py-0.5 font-mono text-[var(--on-surface)]">
-            clear floods
-          </code>
-          ,{" "}
-          <code className="rounded bg-[var(--surface-elevated)] px-1.5 py-0.5 font-mono text-[var(--on-surface)]">
-            switch to KEM Hospital
-          </code>
-          , or{" "}
-          <code className="rounded bg-[var(--surface-elevated)] px-1.5 py-0.5 font-mono text-[var(--on-surface)]">
-            send pre-alert
-          </code>
-          . Raw phone numbers and 12-digit IDs are rejected automatically.
-        </p>
-        <form
-          onSubmit={handleCommandSubmit}
-          className="mt-3 flex flex-col gap-2.5 sm:flex-row"
-        >
-          <label htmlFor="triage-command-input" className="sr-only">
-            Triage command
-          </label>
-          <input
-            id="triage-command-input"
-            type="text"
-            value={commandInput}
-            onChange={(event) => setCommandInput(event.target.value)}
-            placeholder="Enter a triage command"
-            className="min-h-[44px] flex-1 rounded-[var(--radius-sm)] border border-[var(--outline)] bg-[var(--surface)] px-3 text-sm text-[var(--on-surface)] placeholder:text-[var(--muted-mineral)]"
-          />
-          <button
-            type="submit"
-            className="cz-press inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[var(--radius-sm)] bg-[var(--signal-vermilion)] px-4 text-sm font-semibold text-[var(--surface)]"
-          >
-            <Send className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>Run command</span>
-          </button>
-        </form>
-        {(feedback || voiceTriage.parsedCommand) && (
-          <p
-            role="status"
-            className="mt-3 rounded-[var(--radius-sm)] border border-[var(--outline)] bg-[var(--surface)] px-3 py-2 text-xs text-[var(--muted-mineral)]"
-          >
-            {feedback ?? voiceTriage.parsedCommand?.summary}
-          </p>
-        )}
-      </section>
+      {/* Bottom Floating Telemetry Dock Strip */}
+      <footer className="smoked-pill flex flex-wrap items-center justify-center gap-x-3 gap-y-1 self-center rounded-full px-4 py-2 font-mono text-[10px] uppercase tracking-[0.08em] text-muted-mineral">
+        <span>Origin: {activeIncident.originLabel}</span>
+        <span aria-hidden="true">·</span>
+        <span className="text-on-surface">
+          ETA {formatMinutes(etaSeconds)} · Sim Mode
+        </span>
+        <span aria-hidden="true">·</span>
+        <span>Floods: {environment.floodsActive ? "ON" : "OFF"}</span>
+      </footer>
     </div>
   );
 }
