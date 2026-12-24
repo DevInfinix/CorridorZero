@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --surface: #090C0B;
+  --surface-container: #121816;
+  --surface-elevated: #18201D;
+  --on-surface: #F1F3F2;
+  --muted-mineral: #8E9B97;
+  --recessed-slate: #57635F;
+  --outline: #252E2B;
+  --surgical-emerald: #2FD18C;
+  --signal-vermilion: #E86F3A;
+  --tactical-ochre: #D9A13B;
+  --arterial-crimson: #DC4C4C;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  color: var(--on-surface);
+  background: var(--surface);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+main { max-width: 52rem; margin: 18vh auto; padding: 2rem; }
+.eyebrow { color: var(--surgical-emerald); font-size: .8rem; font-weight: 700; letter-spacing: .08em; }
+h1 { margin: .6rem 0 2rem; font-size: clamp(2rem, 7vw, 4rem); letter-spacing: -.05em; }
+.status { display: flex; align-items: center; gap: .6rem; color: var(--muted-mineral); }
+.status span { width: .55rem; height: .55rem; border-radius: 50%; background: var(--surgical-emerald); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }

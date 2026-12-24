@@ -1,0 +1,44 @@
+{
+  "name": "corridorzero",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/web",
+    "packages/contracts"
+  ],
+  "scripts": {
+    "dev": "bun run dev:web",
+    "dev:web": "bun run --cwd apps/web dev",
+    "dev:api": "cd apps/api && uv run uvicorn app.main:app --reload",
+    "build": "bun run --cwd apps/web build",
+    "lint": "oxlint . && cd apps/api && uv run ruff check .",
+    "format": "biome check . && cd apps/api && uv run ruff format --check .",
+    "typecheck": "bun run --cwd apps/web typecheck && bun run --cwd packages/contracts typecheck",
+    "test": "bun run --cwd apps/web test && cd apps/api && uv run pytest",
+    "check": "bun run lint && bun run format && bun run typecheck && cd apps/api && uv run mypy app && cd ../.. && bun run test && bun run build",
+    "db:migrate": "cd apps/api && uv run alembic upgrade head",
+    "db:seed": "cd apps/api && uv run python -m app.seed"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "latest",
+    "@cloudflare/oxlint-config": "latest",
+    "@commitlint/cli": "latest",
+    "@commitlint/config-conventional": "latest",
+    "husky": "latest",
+    "lint-staged": "latest",
+    "oxlint": "latest",
+    "ruff": "latest",
+    "tsrs": "^7.1.0",
+    "typescript": "latest"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,mjs,json}": [
+      "oxlint --fix",
+      "biome format --write"
+    ],
+    "*.py": [
+      "cd apps/api && uv run ruff check --fix",
+      "cd apps/api && uv run ruff format"
+    ]
+  }
+}
