@@ -19,7 +19,7 @@
     "react-dom": "19",
     "react-router": "^8.5.5",
     "tailwindcss": "4",
-    "vite": "^8.4.5",
+    "vite": "^8.4.6",
     "zod": "^4.6.7",
     "zustand": "^5.1.1"
   },
